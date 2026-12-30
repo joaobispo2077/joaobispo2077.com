@@ -41,6 +41,6 @@ jobs:
       - name: Check hosted homepage
         if: ${{ !cancelled() && (steps.discovery.outcome == 'success' || steps.discovery.outcome == 'failure') }}
         env:
-          CYPRESS_BASE_URL: ${{ inputs.target == 'uat' && 'https://www.joaobispo.dev' || 'https://joaobispo2077.com' }}
+          CYPRESS_BASE_URL: ${{ steps.discovery.outputs.base_url }}
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ inputs.target == 'uat' && secrets.VERCEL_AUTOMATION_BYPASS_SECRET || '' }}
         run: npm run cypress:run -- --e2e --browser chrome --spec cypress/e2e/home.cy.ts

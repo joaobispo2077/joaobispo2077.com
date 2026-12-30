@@ -92,6 +92,12 @@ Next flagged the Eisenhower illustration as a possible largest contentful paint 
 
 The initial framework migration left 36 npm audit entries in development tools (four high and 32 moderate). The [dependency follow-up](dependency-audit.md) removed the bundled npm client and updated the matching libraries used by Jest, coverage and GraphQL. The subsequent full and production-only audits both reported zero entries.
 
-An offline generation test used local schemas for five blog and three GitHub operations. All eight generated hooks and document signatures compiled against the app, including nullable fields. This covers the checked-in operation shapes. Live schema introspection, hosted smoke and a release require a separate environment.
+An offline generation test used local schemas for five blog and three GitHub operations. All eight generated hooks and document signatures compiled against the app, including nullable fields. This covers the checked-in operation shapes. The release candidate also passed [live schema generation](#regenerating-graphql).
 
 To roll back a deployment, redeploy the previously verified revision. For local investigation use a separate worktree, its own Node version and the matching lockfile. Keep the previous source, generated documents, tests and package versions together. Avoid carrying `.next` or `node_modules` between versions.
+
+### Verifying a deployment
+
+The apex domain returns HTTP 308 to [www.joaobispo2077.com](https://www.joaobispo2077.com/). Use the final origin in [site-discovery.json](../site-discovery.json) and [robots.txt](../public/robots.txt) so the sitemap, canonical URLs and language alternates point directly at the pages. The hosted checks intentionally inspect the first response. A redirect cannot prove which commit is serving the page.
+
+After Vercel reports success, run **Hosted website smoke** on the deployed branch with the target environment and its full commit SHA. The check compares the deployment header, validates discovery rules and passes the same origin to Cypress. UAT uses the protected www.joaobispo.dev domain and must remain excluded from indexing.
