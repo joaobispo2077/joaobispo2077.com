@@ -9,13 +9,11 @@ import { AnimatedUnderline } from '../AnimatedUnderline';
 type MenuItemProps = TextProps & {
   href: string;
   children: ReactNode;
-  isSelected?: boolean;
 };
 
 export const MenuItem: FunctionComponent<MenuItemProps> = ({
   children,
   href = '/',
-  isSelected = false,
   ...rest
 }) => {
   const { asPath } = useRouter();
@@ -25,18 +23,18 @@ export const MenuItem: FunctionComponent<MenuItemProps> = ({
 
   return (
     <Text as="li" display="block" {...rest} position="relative">
-      <NextLink href={href} passHref>
-        <Link
-          color={color}
-          _hover={{
-            color: 'brand.primary',
-            textDecoration: 'underline',
-          }}
-        >
-          {children}
-        </Link>
-      </NextLink>
-      {(isSelected || isActive) && <AnimatedUnderline />}
+      <Link
+        asChild
+        aria-current={isActive ? 'page' : undefined}
+        color={color}
+        _hover={{
+          color: 'brand.primary',
+          textDecoration: 'underline',
+        }}
+      >
+        <NextLink href={href}>{children}</NextLink>
+      </Link>
+      {isActive && <AnimatedUnderline />}
     </Text>
   );
 };

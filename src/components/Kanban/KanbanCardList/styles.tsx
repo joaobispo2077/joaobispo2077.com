@@ -7,8 +7,9 @@ export interface KanbanCardListContainerProps {
 export const Container = styled.section<KanbanCardListContainerProps>`
   padding: 0 4px;
   height: 100%;
-  opacity: ${(props) => (props.done ? 0.6 : 1)};
+  opacity: ${(props) => (props.done ? 0.8 : 1)};
   flex: 1;
+  min-width: 8.75rem;
 
   & + section {
     border-left: 1px solid rgba(0, 0, 0, 0.05);
@@ -23,21 +24,14 @@ export const Container = styled.section<KanbanCardListContainerProps>`
     h2 {
       font-weight: 500;
       font-size: 16px;
+      overflow-wrap: anywhere;
       padding: 0 10px;
       color: white;
-    }
-
-    button {
-      width: 42px;
-      height: 42px;
-      border-radius: 18px;
-      background: #3b5bfd;
-      border: 0;
-      cursor: pointer;
     }
   }
 
   ul {
+    min-height: 2.625rem;
     margin-top: 30px;
     list-style: none;
   }

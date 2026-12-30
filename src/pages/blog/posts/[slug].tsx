@@ -5,26 +5,24 @@ import {
   Heading,
   Icon,
   IconButton,
-  Text,
-  useDisclosure,
+  chakra,
+  VisuallyHidden,
 } from '@chakra-ui/react';
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
 import { FiCalendar, FiShare2, FiClock } from 'react-icons/fi';
 import { useRouter } from 'next/router';
 
 import { useTranslation } from '@src/hooks/useTranslation';
-import {
-  estimateReadTime,
-  formatDate,
-  getRevalidateInDays,
-} from '@src/utils/date';
+import { formatDate, getRevalidateInDays } from '@src/utils/date';
 import { ContentManagementClient } from '@src/services/ContentManagementClient';
-import { serverSideCache } from '@src/services/ServerSideCache';
-import { PostDocument, usePostQuery } from '@src/generated/graphql.blog';
-import { Content } from '@src/styles/poststyles';
+import { PostDocument } from '@src/generated/graphql.blog';
+import { ArticleReader } from '@src/components/ArticleReader';
+import { prepareArticle, type Article } from '@src/utils/prepareArticle';
 import { SEO } from '@src/components/SEO';
 import { Tags } from '@src/components/Tags';
 import { parseLocaleToGraphCmsLocale } from '@src/utils/parseLocale';
+import { articleAlternateLocales } from '@src/utils/articleAlternateLocales';
+import { getSiteLocale, type SiteLocale } from '@src/utils/siteDiscovery';
 import { ShareSocialMediaModal } from '@src/components/ShareSocialMedia';
 import { logger } from '@src/utils/logger';
 import {
@@ -32,11 +30,16 @@ import {
   looksLikeMarkdown,
   normalizeCmsHtmlToText,
   parsePostMarkdown,
-  type PostMarkdownV2,
 } from '@src/utils/postMarkdownParser';
 
 export type PostPageProps = {
-  markdownV2FromCms: PostMarkdownV2 | null;
+  title: string;
+  tags: string[];
+  publishedAt: string;
+  coverImage: string;
+  article: Article;
+  description: string;
+  alternateLocales: readonly SiteLocale[];
 };
 
 const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '');
@@ -47,101 +50,41 @@ const stripRenderedFrontmatterFromHtml = (html: string) => {
   return html.replace(renderedFrontmatterRegex, '');
 };
 
-const PostPage: NextPage<PostPageProps> = ({ markdownV2FromCms }) => {
-  const { graphCmsLocale } = useTranslation();
+const PostPage: NextPage<PostPageProps> = ({
+  title,
+  tags,
+  publishedAt,
+  coverImage,
+  article,
+  description,
+  alternateLocales,
+}) => {
+  const { slug } = useRouter().query;
 
-  const router = useRouter();
-  const { slug } = router.query;
+  const { locale, blogTranslation, socialMediaSharingArticleTranslation } =
+    useTranslation();
+  const [readingProgress, setReadingProgress] = useState(0);
+  const [shareUrl, setShareUrl] = useState('');
 
-  const [{ data }] = usePostQuery({
-    variables: {
-      slug: slug as string,
-      locale: graphCmsLocale,
-    },
-  });
+  const canonicalPath = '/blog/posts/' + encodeURIComponent(String(slug));
 
-  const { locale } = useTranslation();
-  const [useScrollProgress, setUseScrollProgres] = useState(0);
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const postUrl = global.window ? window.location?.href : '';
-
-  const post = data?.post;
-  const markdownSource = markdownV2FromCms;
-  const fallbackContentHtml = stripRenderedFrontmatterFromHtml(
-    post?.content.html ?? '',
-  );
-  const contentHtml = markdownSource?.html ?? fallbackContentHtml;
-  const title = markdownSource?.meta.title ?? post?.title ?? '';
-  const tags = markdownSource?.meta.tags ?? post?.tags ?? [];
-  const dateSource = markdownSource?.meta.date ?? post?.date;
-  const publishedAt = new Date(dateSource ?? new Date()).toISOString();
-
-  const coverImage = post?.seo?.image?.url ?? '/assets/icons/lightning.png';
-  const canonicalPath = `/blog/posts/${slug}`; // keep leading slash
-
-  // TODO: ADD image={post?.coverImage?.coverImagePost[0]?.coverImage?.url} post image in future
-  const readTime = estimateReadTime(contentHtml);
-  const seoDescription =
-    post?.excerpt?.trim() ||
-    (contentHtml ? stripHtml(contentHtml).slice(0, 280).trim() : '');
-
-  const progressReading = () => {
-    const scrollTop = document?.documentElement?.scrollTop;
-    const viewHeight =
-      document?.documentElement?.scrollHeight -
-      document?.documentElement?.clientHeight;
-    const progress = (scrollTop / viewHeight) * 100;
-    setUseScrollProgres(progress);
-  };
-
+  const readTime = article.minutes;
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // prevents a hydration mismatch when Next.js renders on the server.
-      window?.addEventListener('scroll', progressReading);
-      return () => window?.removeEventListener('scroll', progressReading);
+    function progressReading() {
+      const root = document.documentElement;
+      const available = root.scrollHeight - root.clientHeight;
+      const percent = available > 0 ? (root.scrollTop / available) * 100 : 0;
+      setReadingProgress(Math.round(Math.min(100, Math.max(0, percent))));
     }
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    const wrappers = Array.from(
-      document.querySelectorAll<HTMLElement>('.markdown-table-wrapper'),
-    );
-    if (!wrappers.length) {
-      return;
-    }
-
-    const updateWrapperState = (wrapper: HTMLElement) => {
-      const canScroll = wrapper.scrollWidth - wrapper.clientWidth > 2;
-      const isAtStart = wrapper.scrollLeft <= 2;
-      wrapper.classList.toggle('is-scrollable', canScroll);
-      wrapper.classList.toggle('is-at-start', isAtStart);
-    };
-
-    const listeners = wrappers.map((wrapper) => {
-      const onWrapperScroll = () => updateWrapperState(wrapper);
-      updateWrapperState(wrapper);
-      wrapper.addEventListener('scroll', onWrapperScroll, { passive: true });
-      return { wrapper, onWrapperScroll };
-    });
-
-    const onResize = () => {
-      for (const wrapper of wrappers) {
-        updateWrapperState(wrapper);
-      }
-    };
-    window.addEventListener('resize', onResize);
-
+    const frame = requestAnimationFrame(progressReading);
+    window.addEventListener('scroll', progressReading, { passive: true });
+    window.addEventListener('resize', progressReading);
     return () => {
-      for (const { wrapper, onWrapperScroll } of listeners) {
-        wrapper.removeEventListener('scroll', onWrapperScroll);
-      }
-      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', progressReading);
+      window.removeEventListener('resize', progressReading);
     };
-  }, [contentHtml]);
+  }, [canonicalPath]);
 
   return (
     <Flex
@@ -151,48 +94,57 @@ const PostPage: NextPage<PostPageProps> = ({ markdownV2FromCms }) => {
       minHeight="calc(100vh - 8rem)"
       flexDirection="column"
       paddingTop={[4, 8]}
-      paddingX={'1.75rem'}
+      paddingX="clamp(1rem, 20vw - 3rem, 1.75rem)"
     >
       <SEO
         title={title}
-        description={seoDescription}
+        description={description}
         image={coverImage}
         url={canonicalPath}
         publishedTime={publishedAt}
         modifiedTime={publishedAt}
         type="article"
-        locale={locale === 'pt-br' ? 'pt_BR' : 'en_US'}
+        alternateLocales={alternateLocales}
       />
       <Flex
+        role="progressbar"
+        aria-label={blogTranslation.readingProgress}
+        aria-valuenow={readingProgress}
         position="fixed"
         top="0"
         left="0"
-        width={`${useScrollProgress}%`}
+        width={`${readingProgress}%`}
         height="0.25rem"
-        bgGradient="linear(to-r, cyan.400, purple.500)"
+        bgImage="linear-gradient(to right, #0bc5ea, #805ad5)"
         zIndex="999"
       />
-      <Heading color="brand.primary" fontWeight={900}>
+      <Heading
+        as="h1"
+        color="brand.primary"
+        fontWeight={900}
+        fontSize={['1.875rem', '2.25rem']}
+        lineHeight={['1.33', '1.2']}
+        overflowWrap="anywhere"
+      >
         {title}
       </Heading>
       <Tags tags={tags} />
-      <Flex gap="2rem" marginTop={'2rem'} justifyContent={'space-between'}>
-        <Flex gap="2rem">
-          <Flex alignItems="center" gap="1rem">
+      <Flex gap={2} marginTop={'2rem'} justifyContent={'space-between'}>
+        <Flex gap={[3, 8]} flexWrap="wrap">
+          <Flex alignItems="center" gap={[2, 4]}>
             <Icon
               as={FiCalendar}
               w={6}
               h={6}
               color="brand.secondary"
               background="brand.background"
-              transition="opacity 0.3s ease"
-              // opacity={showTopLine ? 1 : 0}
             />
-            <Text as="span" color="brand.secondary" aria-label="Posted at">
-              {formatDate(dateSource ?? new Date(), locale)}
-            </Text>
+            <chakra.time dateTime={publishedAt} color="brand.secondary">
+              <VisuallyHidden>{blogTranslation.postedAt} </VisuallyHidden>
+              {formatDate(new Date(publishedAt), locale)}
+            </chakra.time>
           </Flex>
-          <Flex alignItems="center" gap="1rem">
+          <Flex alignItems="center" gap={[2, 4]}>
             <Icon
               as={FiClock}
               w={6}
@@ -200,34 +152,34 @@ const PostPage: NextPage<PostPageProps> = ({ markdownV2FromCms }) => {
               color="brand.secondary"
               background="brand.background"
             />
-            <Text as="span" color="brand.secondary" arial-label="Reading time">
+            <chakra.span color="brand.secondary">
+              <VisuallyHidden>{blogTranslation.readingTime} </VisuallyHidden>
               {readTime} min
-            </Text>
+            </chakra.span>
           </Flex>
         </Flex>
 
-        <Flex alignItems="center" gap="1rem">
+        <Flex alignItems="center" gap={[2, 4]}>
           <IconButton
-            aria-label="Share post"
-            icon={<FiShare2 color="brand.secondary" size={24} />}
+            aria-label={socialMediaSharingArticleTranslation.sharePost}
             color="brand.secondary"
-            variant="link"
-            onClick={onOpen}
+            variant="plain"
+            minW="44px"
+            minH="44px"
+            onClick={() => setShareUrl(window.location.href)}
             transition="all 0.2s"
             _hover={{ color: 'brand.yellow' }}
-          />
+          >
+            <FiShare2 size={24} />
+          </IconButton>
           <ShareSocialMediaModal
-            content={postUrl}
-            isOpen={isOpen}
-            onClose={onClose}
+            content={shareUrl}
+            isOpen={Boolean(shareUrl)}
+            onClose={() => setShareUrl('')}
           />
         </Flex>
       </Flex>
-      <Content
-        dangerouslySetInnerHTML={{
-          __html: contentHtml,
-        }}
-      />
+      <ArticleReader key={canonicalPath + locale} article={article} />
     </Flex>
   );
 };
@@ -249,6 +201,15 @@ export const getStaticProps: GetStaticProps<PostPageProps> = async (
     slug,
     locale,
   }).toPromise();
+
+  if (postResult.error) {
+    throw postResult.error;
+  }
+
+  if (!postResult.data?.post) {
+    return { notFound: true, revalidate: 60 };
+  }
+
   if (logger.isLevelEnabled('debug')) {
     const preview = (postResult.data?.post?.content?.html ?? '')
       .replace(/\s+/g, ' ')
@@ -261,7 +222,8 @@ export const getStaticProps: GetStaticProps<PostPageProps> = async (
       contentPreview: preview,
     });
   }
-  const cmsContent = postResult.data?.post?.content?.html ?? '';
+  const post = postResult.data.post;
+  const cmsContent = post.content?.html ?? '';
   const normalizedCmsText = normalizeCmsHtmlToText(cmsContent);
   const hasRawFrontmatter =
     hasFrontmatterBlock(cmsContent) || hasFrontmatterBlock(normalizedCmsText);
@@ -275,10 +237,27 @@ export const getStaticProps: GetStaticProps<PostPageProps> = async (
         )
       : null;
 
+  const meta = markdownV2FromCms?.meta;
+  const contentHtml =
+    markdownV2FromCms?.html ?? stripRenderedFrontmatterFromHtml(cmsContent);
+  const description =
+    post.excerpt?.trim() || stripHtml(contentHtml).slice(0, 280).trim();
+
+  const alternateLocales = await articleAlternateLocales(
+    String(slug),
+    getSiteLocale(context.locale),
+  );
   return {
     props: {
-      urqlState: serverSideCache.extractData(),
-      markdownV2FromCms,
+      title: meta?.title ?? post.title ?? '',
+      tags: meta?.tags ?? post.tags ?? [],
+      publishedAt: new Date(
+        meta?.date ?? post.date ?? new Date(),
+      ).toISOString(),
+      coverImage: post.seo?.image?.url ?? '/assets/icons/lightning.png',
+      article: prepareArticle(contentHtml),
+      description,
+      alternateLocales,
     },
     revalidate: getRevalidateInDays(7),
   };

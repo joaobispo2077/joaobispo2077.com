@@ -13,12 +13,12 @@ import {
   getYearsDifferenceFromDates,
 } from '@src/utils/date';
 import { Job } from '@src/components/Job';
-import { serverSideCache } from '@src/services/ServerSideCache';
+import { sanitizeContent } from '@src/utils/sanitizeContent';
 import { ContentManagementClient } from '@src/services/ContentManagementClient';
 import { parseLocaleToGraphCmsLocale } from '@src/utils/parseLocale';
 import {
   GetPageWithJobsDocument,
-  useGetPageWithJobsQuery,
+  type GetPageWithJobsQuery,
 } from '@src/generated/graphql.blog';
 import { AboutDescriptionStyles } from '@src/styles/pages/about.styles';
 import { getEducationSchemaByLocale } from '@src/@data/about/education';
@@ -26,17 +26,10 @@ import { Course } from '@src/components/Course';
 
 const PAGE_SLUG = 'about';
 
-const AboutPage: NextPage = () => {
-  const { aboutTranslation, locale, graphCmsLocale } = useTranslation();
+const AboutPage: NextPage<GetPageWithJobsQuery> = ({ jobs, page }) => {
+  const { aboutTranslation, locale } = useTranslation();
 
-  const [{ data }] = useGetPageWithJobsQuery({
-    variables: {
-      slug: PAGE_SLUG,
-      locale: graphCmsLocale,
-    },
-  });
-
-  const parsedJobs = data?.jobs.map((job) => {
+  const parsedJobs = jobs.map((job) => {
     const yearsDifference = getYearsDifferenceFromDates(
       job.startedAt,
       job.endedAt,
@@ -78,8 +71,6 @@ const AboutPage: NextPage = () => {
 
   const formation = getEducationSchemaByLocale(locale);
 
-  const page = data?.page;
-
   return (
     <Flex
       as="main"
@@ -100,6 +91,8 @@ const AboutPage: NextPage = () => {
         <Heading
           as="h1"
           fontSize="5xl"
+          fontWeight="bold"
+          lineHeight={{ base: '1.33', md: '1.2' }}
           color="brand.primary"
           {...generateTextLinearGradient('cyan', 'purple')}
           whiteSpace="pre-wrap"
@@ -122,17 +115,17 @@ const AboutPage: NextPage = () => {
             dangerouslySetInnerHTML={{
               __html: page?.content.html ?? aboutTranslation.fallbackContent,
             }}
-            __css={AboutDescriptionStyles}
+            css={AboutDescriptionStyles}
           />
 
           <Image
-            priority
+            preload
             src="https://github.com/joaobispo2077.png"
             alt="João Bispo - Senior Software Engineer"
             title="João Bispo - Senior Software Engineer"
             width={400}
             height={400}
-            objectFit="cover"
+            style={{ objectFit: 'cover' }}
             borderRadius={8}
             flexShrink={0}
             flex={1}
@@ -147,8 +140,8 @@ const AboutPage: NextPage = () => {
         >
           {aboutTranslation.seeAllJobs}
         </Text>
-        <VStack as="ul" spacing="1.5rem">
-          {parsedJobs?.map((job) => (
+        <VStack as="ul" gap="1.5rem">
+          {parsedJobs.map((job) => (
             <Job key={job.startedAt} {...job} />
           ))}
         </VStack>
@@ -161,7 +154,7 @@ const AboutPage: NextPage = () => {
         >
           {formation.title}
         </Text>
-        <VStack as="ul" spacing="1.5rem">
+        <VStack as="ul" gap="1.5rem">
           {formation.educations.map((education) => (
             <Course key={education.startedAt} {...education} />
           ))}
@@ -171,17 +164,21 @@ const AboutPage: NextPage = () => {
   );
 };
 
-export const getStaticProps: GetStaticProps = async (context) => {
+export const getStaticProps: GetStaticProps<GetPageWithJobsQuery> = async (
+  context,
+) => {
   const locale = parseLocaleToGraphCmsLocale(context.locale);
-
-  await ContentManagementClient.query(GetPageWithJobsDocument, {
-    slug: PAGE_SLUG,
-    locale,
-  }).toPromise();
-
+  const { data } = await ContentManagementClient.query<GetPageWithJobsQuery>(
+    GetPageWithJobsDocument,
+    { slug: PAGE_SLUG, locale },
+  ).toPromise();
+  const page = data?.page;
   return {
     props: {
-      urqlState: serverSideCache.extractData(),
+      page: page
+        ? { ...page, content: { html: sanitizeContent(page.content.html) } }
+        : null,
+      jobs: data?.jobs ?? [],
     },
     revalidate: getRevalidateInDays(7),
   };

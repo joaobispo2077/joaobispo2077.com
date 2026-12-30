@@ -3,6 +3,33 @@ export const homeTranslation = {
 };
 
 export const blogTranslation = {
+  readingProgress: 'Progresso da leitura',
+  postedAt: 'Publicado em',
+  scrollableTable: 'Tabela com rolagem horizontal',
+  onThisPage: 'Nesta página',
+  sections: 'seções',
+  readingTime: 'Tempo de leitura',
+  code: 'Código',
+  terminal: 'Terminal',
+  output: 'Saída do terminal',
+  infrastructureDiff: 'Alterações de infraestrutura',
+  line: 'linha',
+  lines: 'linhas',
+  added: 'adições',
+  removed: 'remoções',
+  scrollCode: 'Role para ver mais linhas',
+  wrap: 'Quebrar linhas',
+  unwrap: 'Desfazer quebra',
+  copyCode: 'Copiar código',
+  copyBlock: 'Copiar bloco',
+  copyOutput: 'Copiar saída',
+  copyCommand: 'Copiar comando',
+  copyTable: 'Copiar tabela em Markdown',
+  copied: 'Copiado',
+  copyError: 'Falha ao copiar. Copie o texto selecionado manualmente.',
+  close: 'Fechar',
+  scrollColumns: 'Role para ver as {count} colunas',
+  scrollTableHint: 'Role horizontalmente',
   title: 'Continuamente compartilhando conhecimento',
   description:
     'Um blog sobre aprendizados, carreira, arquitetura, engenharia e desenvolvimento de software.',
@@ -10,6 +37,9 @@ export const blogTranslation = {
 };
 
 export const socialMediaSharingArticleTranslation = {
+  sharePost: 'Compartilhar post',
+  copyFailed:
+    'Não foi possível copiar o link. Selecione o link para copiá-lo manualmente.',
   copy: 'Copiar',
   copied: 'Copiado',
   copiedDescription: 'Link copiado para a área de transferência',
@@ -18,10 +48,17 @@ export const socialMediaSharingArticleTranslation = {
 };
 
 export const navbarTranslation = {
+  openNavigation: 'Abrir navegação',
   home: 'Início',
   about: 'Sobre',
   blog: 'Blog',
   roadmap: 'Roadmap',
+};
+
+export const notFoundTranslation = {
+  title: 'Página não encontrada',
+  description: 'Esta página pode ter mudado de endereço ou saído do ar.',
+  blog: 'Voltar ao blog',
 };
 
 export const aboutTranslation = {

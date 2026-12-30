@@ -1,7 +1,7 @@
 import { FunctionComponent, useMemo } from 'react';
 
 import { Flex, useMediaQuery } from '@chakra-ui/react';
-import { LayoutGroup } from 'framer-motion';
+import { LayoutGroup } from 'motion/react';
 
 import { useTranslation } from '@src/hooks/useTranslation';
 
@@ -12,7 +12,9 @@ import { links } from './links';
 export const Navbar: FunctionComponent = () => {
   const { navbarTranslation } = useTranslation();
 
-  const [isDesktopScreen] = useMediaQuery('(min-width: 576px)');
+  const [isDesktopScreen] = useMediaQuery(['(min-width: 576px)'], {
+    fallback: [false],
+  });
 
   const localizedLinks = useMemo(() => {
     const localizedLinks = links.map((link) => ({

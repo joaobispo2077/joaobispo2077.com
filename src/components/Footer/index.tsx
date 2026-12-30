@@ -20,23 +20,33 @@ export const Footer: FunctionComponent = () => {
         width="100%"
         alignItems="center"
         justifyContent={'center'}
-        spacing={'2rem'}
+        gap=".75rem"
       >
         {socialmedias.map((socialmedia) => (
-          <Box key={socialmedia.name}>
-            <a href={socialmedia.url} rel="noopener noreferrer" target="_blank">
+          <Box
+            asChild
+            key={socialmedia.name}
+            display="grid"
+            placeItems="center"
+            w="44px"
+            h="44px"
+            color="brand.secondary"
+            opacity={0.7}
+            transition="opacity 0.2s ease-in-out"
+            _hover={{ opacity: 1, color: socialmedia.color }}
+            _focusVisible={{ opacity: 1 }}
+          >
+            <a
+              aria-label={socialmedia.name}
+              href={socialmedia.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               <Icon
+                aria-hidden="true"
                 width="1.5rem"
                 height="1.5rem"
                 as={socialmedia.icon}
-                color="brand.secondary"
-                opacity={0.7}
-                _hover={{
-                  opacity: 1,
-                  color: socialmedia.color,
-                  transition: 'opacity 0.2s ease-in-out',
-                }}
-                transition="opacity 0.2s ease-in-out"
               />
             </a>
           </Box>

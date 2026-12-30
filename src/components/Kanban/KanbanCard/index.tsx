@@ -1,9 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
-import React, { FunctionComponent } from 'react';
+import { useEffect } from 'react';
 
-import { Draggable } from 'react-beautiful-dnd';
+import { useSortable } from '@dnd-kit/react/sortable';
 
-import { Container, Label, CloneContainer } from './styles';
+import { Container, Label } from './styles';
 
 export interface KanbanCardData {
   id: string;
@@ -13,49 +12,62 @@ export interface KanbanCardData {
 }
 
 interface KanbanCardItemProps {
-  card?: KanbanCardData;
+  card: KanbanCardData;
   index: number;
+  group: string;
+  column: string;
 }
 
-export const KanbanCard: FunctionComponent<KanbanCardItemProps> = ({
+export function KanbanCard({
   card,
   index,
-}: KanbanCardItemProps) => {
+  group,
+  column,
+}: KanbanCardItemProps) {
+  const { ref, handleRef, isDragging, sortable } = useSortable({
+    id: card.id,
+    index,
+    group,
+    type: 'task',
+    accept: 'task',
+    data: { title: card.content, column },
+  });
+
+  // Reordering moves the handle in the DOM before dnd-kit restores focus at drop.
+  useEffect(() => {
+    if (
+      isDragging &&
+      sortable.manager?.dragOperation.activatorEvent instanceof KeyboardEvent
+    ) {
+      const frame = requestAnimationFrame(() => {
+        const handle = sortable.draggable.handle;
+        if (handle instanceof HTMLElement)
+          handle.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [isDragging, sortable, index, group]);
+
   return (
-    <Draggable
-      draggableId={String(card?.id)}
-      index={index}
-      key={String(card?.id)}
-    >
-      {(provided, snapshot) => (
-        <>
-          <Container
-            ref={provided.innerRef}
-            {...provided.draggableProps}
-            {...provided.dragHandleProps}
-            isDragging={snapshot.isDragging}
-          >
-            <header>
-              {card?.labels &&
-                card.labels.map((label) => <Label key={label} color={label} />)}
-            </header>
-            <p>{card?.content}</p>
-            {card?.user && <img src={card.user} alt="User" />}
-          </Container>
-          {snapshot.isDragging && (
-            <CloneContainer isDragging={snapshot.isDragging}>
-              <header>
-                {card?.labels &&
-                  card.labels.map((label) => (
-                    <Label key={label} color={label} />
-                  ))}
-              </header>
-              <p>{card?.content}</p>
-              {card?.user && <img src={card.user} alt="User" />}
-            </CloneContainer>
-          )}
-        </>
-      )}
-    </Draggable>
+    <Container ref={ref} data-card={card.id} data-dragging={isDragging}>
+      <button ref={handleRef} type="button" className="drag-handle">
+        <span aria-hidden="true" className="labels">
+          {card.labels?.map((label) => (
+            <Label key={label} color={label} />
+          ))}
+        </span>
+        {card.content}
+        {card.user && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={card.user}
+            width="24"
+            height="24"
+            draggable={false}
+            alt=""
+          />
+        )}
+      </button>
+    </Container>
   );
-};
+}

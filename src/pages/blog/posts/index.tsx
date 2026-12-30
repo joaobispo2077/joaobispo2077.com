@@ -31,15 +31,17 @@ const BlogPage: NextPage = () => {
       paddingX={'1rem'}
     >
       <SEO
-        title="Blog"
-        description="Blog posts about software development"
+        title={blogTranslation.title}
+        description={blogTranslation.description}
         image="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1740&q=80"
-        url="/blog"
+        url="/blog/posts"
       />
       <Flex width="100%" minHeight="4rem" justifyContent="flex-start">
         <Heading
           as="h1"
           fontSize="5xl"
+          fontWeight="bold"
+          lineHeight={{ base: '1.33', md: '1.2' }}
           color="brand.primary"
           {...generateTextLinearGradient('cyan', 'red')}
           whiteSpace="pre-wrap"

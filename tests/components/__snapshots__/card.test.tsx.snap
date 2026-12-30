@@ -2,7 +2,7 @@
 
 exports[`Card component matches snapshot 1`] = `
 <div
-  class="css-6sx0ya"
+  class="css-7d6v01"
   data-testid="card"
 >
   <span>

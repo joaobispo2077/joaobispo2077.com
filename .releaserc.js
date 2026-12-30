@@ -13,9 +13,7 @@ module.exports = {
     }],
     "@semantic-release/changelog",
     "@semantic-release/github",
-    ["@semantic-release/npm", {
-      "npmPublish": false
-    }],
+    require('./scripts/release-version.cjs'),
     {
       "path": "@semantic-release/git",
       "assets": ["package.json", "package-lock.json", "CHANGELOG.md"],

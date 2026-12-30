@@ -3,6 +3,7 @@ import React, { ReactElement } from 'react';
 import { ChakraProvider } from '@chakra-ui/react';
 import { render, screen } from '@testing-library/react';
 
+import { theme } from '@src/styles/theme';
 import { PostCard, type PostCardProps } from '@src/components/PostCard';
 
 jest.mock('@src/hooks/useTranslation', () => ({
@@ -12,7 +13,7 @@ jest.mock('@src/hooks/useTranslation', () => ({
 }));
 
 function renderWithProviders(ui: ReactElement) {
-  return render(<ChakraProvider>{ui}</ChakraProvider>);
+  return render(<ChakraProvider value={theme}>{ui}</ChakraProvider>);
 }
 
 describe('PostCard component', () => {
@@ -62,4 +63,3 @@ describe('PostCard component', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 });
-

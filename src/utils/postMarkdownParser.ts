@@ -137,9 +137,14 @@ function addReferenceAnchorsAndCitationLinks(html: string): string {
     '<li id="reference-$1">[$1] ',
   );
 
-  return withReferenceIds.replace(/\[(\d+)\]/g, (_, referenceId: string) => {
-    return `<a class="reference-link" href="#reference-${referenceId}" aria-label="Go to reference ${referenceId}">[${referenceId}]</a>`;
-  });
+  // Array indexes and numbered strings inside examples are source, not citations.
+  return withReferenceIds.replace(
+    /<code\b[^>]*>[\s\S]*?<\/code>|\[(\d+)\]/gi,
+    (match, referenceId?: string) =>
+      referenceId
+        ? `<a class="reference-link" href="#reference-${referenceId}" aria-label="Go to reference ${referenceId}">[${referenceId}]</a>`
+        : match,
+  );
 }
 
 function wrapTablesForResponsiveScroll(html: string): string {
