@@ -4,4 +4,4 @@ Allow: /
 User-agent: Googlebot
 Disallow: /api/
 
-Sitemap: https://joaobispo2077.com/sitemap.xml
+Sitemap: https://www.joaobispo2077.com/sitemap.xml

@@ -1,9 +1,10 @@
 import { appendFile } from 'node:fs/promises';
+import site from '../../site-discovery.json' with { type: 'json' };
 import { runDiscoveryChecks } from './discovery.mjs';
 
 const origins = {
   uat: 'https://www.joaobispo.dev',
-  production: 'https://joaobispo2077.com',
+  production: site.productionOrigin,
 };
 const target = process.env.QUALITY_TARGET ?? process.argv[2];
 const expectedSha = process.env.QUALITY_EXPECTED_DEPLOYMENT_SHA?.trim().toLowerCase();
@@ -16,6 +17,9 @@ if (!Object.hasOwn(origins, target)) {
   process.exitCode = 1;
 } else {
   const baseUrl = origins[target];
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, 'base_url=' + baseUrl + '\n');
+  }
   const bypass = target === 'uat' ? process.env.VERCEL_AUTOMATION_BYPASS_SECRET : undefined;
   const headers = bypass ? { 'x-vercel-protection-bypass': bypass } : {};
   let observedSha;
