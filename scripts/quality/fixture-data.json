@@ -1,0 +1,41 @@
+{
+  "repositoryCount": 7,
+  "companyUrl": "https://example.com/careers/quality",
+  "citationUrl": "https://example.com/quality-reference",
+  "slugs": {
+    "guide": "quality-guide",
+    "legacy": "quality-legacy",
+    "englishOnly": "quality-english-only",
+    "missing": "quality-missing"
+  },
+  "locales": {
+    "en-us": {
+      "aboutTitle": "Quality fixture About",
+      "company": "Fixture Employer",
+      "role": "Quality Engineer",
+      "firstColumn": "To do",
+      "secondColumn": "Done",
+      "movableCard": "Review quality gates",
+      "otherCard": "Publish report",
+      "guideTitle": "Quality guide",
+      "guideHeading": "Review checklist",
+      "guideHeadingId": "review-checklist",
+      "legacyTitle": "Legacy article",
+      "legacyText": "This article is delivered as CMS HTML."
+    },
+    "pt-br": {
+      "aboutTitle": null,
+      "company": "Empresa de teste",
+      "role": "Engenheiro de qualidade",
+      "firstColumn": "A fazer",
+      "secondColumn": "Concluído",
+      "movableCard": "Revisar verificações de qualidade",
+      "otherCard": "Publicar relatório",
+      "guideTitle": "Guia de qualidade",
+      "guideHeading": "Lista de revisão",
+      "guideHeadingId": "lista-de-revisao",
+      "legacyTitle": "Artigo original",
+      "legacyText": "Este artigo é entregue como HTML do CMS."
+    }
+  }
+}

@@ -81,7 +81,7 @@ function getFileLocale(fileName: string): Locale | null {
 }
 
 function resolveByFrontmatterSlug(slug: string, locale: Locale): string | null {
-  let files: string[] = [];
+  let files: string[];
   try {
     files = fs
       .readdirSync(ARTICLES_DIR)

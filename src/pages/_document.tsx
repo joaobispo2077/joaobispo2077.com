@@ -1,9 +1,8 @@
 import { Html, Head, Main, NextScript } from 'next/document';
-import { ColorModeScript } from '@chakra-ui/react';
 
 export default function Document() {
   return (
-    <Html>
+    <Html className="dark">
       <Head>
         <link
           rel="shortcut icon"
@@ -12,7 +11,6 @@ export default function Document() {
         />
       </Head>
       <body>
-        <ColorModeScript />
         <Main />
         <NextScript />
       </body>

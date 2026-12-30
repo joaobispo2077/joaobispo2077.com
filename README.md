@@ -39,11 +39,11 @@ The personal portfolio is a project that aims to present my skills and projects 
 The project is based on the following frontend technologies:
 
 - [✨ TypeScript](https://www.typescriptlang.org) — Static typing for JavaScript.
-- [⚛ React](https://reactjs.org) — A JavaScript library for building user interfaces.
+- [⚛ React](https://react.dev) — A JavaScript library for building user interfaces.
 - [⚔️ Next.js](https://nextjs.org) — The React Framework for Production.
 - [🧩 Chakra UI](https://chakra-ui.com) — A simple, modular and accessible component library that gives you the building blocks you need to build your React applications.
 - [💅 Emotion](https://emotion.sh) — Emotion is a performant and flexible CSS-in-JS library.
-- [📄 Storybook](https://storybook.js.org) — Storybook is an open source tool for developing UI components in isolation for React, Vue, and Angular.
+- [dnd-kit](https://dndkit.com) — Keyboard, mouse and touch interactions for the roadmap.
 - [🧪 Jest](https://jestjs.io) — Jest is a delightful JavaScript Testing Framework with a focus on simplicity.
 - [🐶 Husky](https://typicode.github.io/husky) — Husky can prevent bad git commit, git push and more 🐶 woof!
 - [🎨 ESLint](https://eslint.org) — Find and fix problems in your JavaScript code.
@@ -70,7 +70,7 @@ And all backend is built-in on top of [GraphCMS](https://graphcms.com).
 
 Once your pull request has been merged, you can delete your branch.
 
-To setup app, read this file [setup.md](./setup.md)
+See [local setup and quality checks](./docs/setup.md) for Node.js, npm and GraphQL requirements. The [migration guide](./docs/migration.md) compares versions and explains how to verify changes.
 
 ---
 

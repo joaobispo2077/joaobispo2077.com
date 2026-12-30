@@ -1,19 +1,26 @@
-import { chakra } from '@chakra-ui/react';
-import NextImage from 'next/image';
+import { Box, type BoxProps } from '@chakra-ui/react';
+import NextImage, { type ImageProps } from 'next/image';
 
-const Image = chakra(NextImage, {
-  baseStyle: { maxH: 120, maxW: 120 },
-  shouldForwardProp: (prop) =>
-    [
-      'width',
-      'height',
-      'src',
-      'alt',
-      'quality',
-      'placeholder',
-      'blurDataURL',
-      'loader ',
-    ].includes(prop),
-});
+type Props = ImageProps &
+  Pick<BoxProps, 'flex' | 'flexShrink' | 'maxWidth' | 'borderRadius'>;
 
-export { Image };
+export function Image({
+  flex,
+  flexShrink,
+  maxWidth = '120px',
+  borderRadius,
+  ...image
+}: Props) {
+  return (
+    <Box
+      asChild
+      h="auto"
+      maxW={maxWidth}
+      borderRadius={borderRadius}
+      flex={flex}
+      flexShrink={flexShrink}
+    >
+      <NextImage {...image} alt={image.alt} />
+    </Box>
+  );
+}

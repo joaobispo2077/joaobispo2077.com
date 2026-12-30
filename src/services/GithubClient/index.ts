@@ -1,9 +1,4 @@
-import {
-  cacheExchange,
-  createClient,
-  dedupExchange,
-  fetchExchange,
-} from 'urql';
+import { cacheExchange, createClient, fetchExchange } from 'urql';
 
 import { config } from '@src/configs';
 
@@ -19,7 +14,7 @@ const GithubClient = createClient({
       Authorization: `Bearer ${github.accessToken}`,
     },
   },
-  exchanges: [dedupExchange, cacheExchange, serverSideCache, fetchExchange],
+  exchanges: [cacheExchange, serverSideCache, fetchExchange],
 });
 
 export { GithubClient };

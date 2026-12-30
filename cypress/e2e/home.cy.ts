@@ -1,19 +1,25 @@
 describe('Homepage', () => {
   it('renders hero content', () => {
-    const bypass = (Cypress.env('vercelProtectionBypass') as string | undefined)?.trim();
-    const headers: Record<string, string> = {
-      'Accept-Language': 'en-US,en;q=0.9',
-    };
-    if (bypass) {
-      headers['x-vercel-protection-bypass'] = bypass;
-      headers['x-vercel-set-bypass-cookie'] = 'true';
-    } else {
-      cy.log('No VERCEL_AUTOMATION_BYPASS_SECRET — protected previews may 403.');
-    }
+    cy.env(['vercelProtectionBypass'], { log: false }).then(
+      ({ vercelProtectionBypass }) => {
+        const bypass = vercelProtectionBypass?.trim();
+        const headers: Record<string, string> = {
+          'Accept-Language': 'en-US,en;q=0.9',
+        };
+        if (bypass) {
+          headers['x-vercel-protection-bypass'] = bypass;
+          headers['x-vercel-set-bypass-cookie'] = 'true';
+        } else {
+          cy.log(
+            'No VERCEL_AUTOMATION_BYPASS_SECRET — protected previews may 403.',
+          );
+        }
 
-    // Load even on 403 so we can detect Vercel’s bot “Security Checkpoint” (x-vercel-mitigated: challenge),
-    // which is separate from Deployment Protection — the automation bypass secret does not satisfy that layer.
-    cy.visit('/', { timeout: 120000, headers, failOnStatusCode: false });
+        // Load even on 403 so we can detect Vercel’s bot “Security Checkpoint” (x-vercel-mitigated: challenge),
+        // which is separate from Deployment Protection — the automation bypass secret does not satisfy that layer.
+        cy.visit('/', { timeout: 120000, headers, failOnStatusCode: false });
+      },
+    );
 
     cy.title().then((title) => {
       if (/security checkpoint/i.test(title)) {
@@ -36,4 +42,3 @@ describe('Homepage', () => {
 });
 
 export {};
-
