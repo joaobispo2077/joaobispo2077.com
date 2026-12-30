@@ -9,17 +9,27 @@ generates:
           headers:
             Authorization: Bearer ${GITHUB_ACCESS_TOKEN}
     plugins:
-      - 'typescript'
       - 'typescript-operations'
       - 'typescript-urql'
     config:
       withHooks: true
+      enumType: native
+      gqlImport: 'urql#gql'
+      scalars:
+        Date: string
+        DateTime: string
+        URI: string
   src/generated/graphql.blog.tsx:
     documents: './src/graphql/blog/**/*.graphql'
     schema: ${NEXT_PUBLIC_BLOG_URL}
     plugins:
-      - 'typescript'
       - 'typescript-operations'
       - 'typescript-urql'
     config:
       withHooks: true
+      enumType: native
+      gqlImport: 'urql#gql'
+      scalars:
+        Date: string
+        DateTime: string
+        URI: string

@@ -1,6 +1,4 @@
-import { chakra } from '@chakra-ui/react';
-import { motion, isValidMotionProp } from 'framer-motion';
+import { Box } from '@chakra-ui/react';
+import { motion } from 'motion/react';
 
-export const AnimatedBox = chakra(motion.div, {
-  shouldForwardProp: isValidMotionProp,
-});
+export const AnimatedBox = motion.create(Box);

@@ -13,7 +13,7 @@ import { Tags } from '../Tags';
 export type PostCardProps = {
   title: string;
   description: string;
-  createdAt: Date;
+  createdAt: string | Date;
   slug: string;
   tags?: string[];
 };
@@ -28,12 +28,13 @@ export const PostCard: FunctionComponent<PostCardProps> = ({
   const { locale } = useTranslation();
   return (
     <Card>
-      <NextLink href={`/blog/posts/${slug}`} passHref locale={locale}>
-        <Link>
+      <Link asChild display="block" width="100%">
+        <NextLink href={`/blog/posts/${slug}`} locale={locale}>
           <Heading
             as="h2"
             color="brand.primary"
             fontSize="xl"
+            lineHeight="1.35"
             fontWeight="bold"
           >
             {title}
@@ -42,7 +43,6 @@ export const PostCard: FunctionComponent<PostCardProps> = ({
             <Icon
               width="1rem"
               height="1rem"
-              name="calendar"
               color="brand.secondary"
               marginRight=".5rem"
               as={FiCalendar}
@@ -55,8 +55,8 @@ export const PostCard: FunctionComponent<PostCardProps> = ({
             {description}
           </Text>
           <Tags tags={tags} />
-        </Link>
-      </NextLink>
+        </NextLink>
+      </Link>
     </Card>
   );
 };

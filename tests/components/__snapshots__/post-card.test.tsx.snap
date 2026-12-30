@@ -2,14 +2,14 @@
 
 exports[`PostCard component matches snapshot 1`] = `
 <div
-  class="css-6sx0ya"
+  class="css-7d6v01"
 >
   <a
-    class="chakra-link css-spn4bz"
+    class="chakra-link css-11gx35e"
     href="/blog/posts/normalization-vs-access-patterns"
   >
     <h2
-      class="chakra-heading css-1ap6l4m"
+      class="chakra-heading css-yaya09"
     >
       Normalization vs Access Patterns
     </h2>
@@ -17,11 +17,11 @@ exports[`PostCard component matches snapshot 1`] = `
       class="css-rgcco7"
     >
       <svg
-        class="chakra-icon css-1ouyvlc"
+        aria-hidden="true"
+        class="chakra-icon css-1cdi3sj"
         fill="none"
         focusable="false"
         height="1em"
-        name="calendar"
         stroke="currentColor"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -58,29 +58,37 @@ exports[`PostCard component matches snapshot 1`] = `
         />
       </svg>
       <p
-        class="chakra-text css-pepkub"
+        class="css-q1gbgx"
       >
         Mar 27, 2026
       </p>
     </div>
     <p
-      class="chakra-text css-97ea1j"
+      class="css-1vxop93"
     >
       A practical comparison for production systems.
     </p>
     <div
-      class="css-1n3jhep"
+      class="css-1fk0sua"
     >
-      <span
-        class="css-18et1tf"
+      <div
+        class="chakra-tag__root css-1xajsm4"
       >
-        database
-      </span>
-      <span
-        class="css-18et1tf"
+        <span
+          class="chakra-tag__label css-1v61si9"
+        >
+          database
+        </span>
+      </div>
+      <div
+        class="chakra-tag__root css-1xajsm4"
       >
-        architecture
-      </span>
+        <span
+          class="chakra-tag__label css-1v61si9"
+        >
+          architecture
+        </span>
+      </div>
     </div>
   </a>
 </div>

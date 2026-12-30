@@ -1,0 +1,26 @@
+# UI migration
+
+The lockfiles record a move from React and React DOM 18.2.0 to 19.3.1, Chakra UI 2.3.5 to 3.38.0 and Next.js 12.3.1 to 16.5.3. The site still uses the Pages Router. [TypeScript](../tsconfig.json) now uses the automatic JSX runtime (`react-jsx`).
+
+## Component changes
+
+| Area | Previous implementation | Current implementation |
+| --- | --- | --- |
+| [Theme](../src/styles/theme.ts) | `extendTheme`, `ChakraProvider theme`, `ColorModeScript` | `createSystem(defaultConfig, …)` wraps brand values in tokens. [The provider](../src/pages/_app.tsx) takes `value={theme}`. [The document](../src/pages/_document.tsx) sets the dark class directly. |
+| [Typography](../src/pages/blog/posts/index.tsx) and [tags](../src/components/Tags/index.tsx) | Relied on more Chakra defaults, stack `spacing`, standalone `Tag` | Explicit system fonts, heading weights and responsive line heights. Stacks use `gap`. Tags use `Tag.Root` and `Tag.Label`. |
+| [Navigation](../src/components/Navigation) | `passHref`, `MenuButton`, `MenuList`, Chakra icons | `asChild` composes a single Next.js link. Mobile uses `Menu.Root`, a portal and React Icons. [NavMobileItem](../src/components/Navigation/NavMobileItem.tsx) moves DOM focus to the highlighted link so keyboard users can follow the selection. |
+| [Motion](../src/components/AnimatedBox/index.tsx) | `framer-motion` 6.5.1 and a custom prop filter | `motion/react` 15.0.3 supplies `motion.create(Box)` and `LayoutGroup`. The desktop underline follows the current route instead of retaining the last click. |
+| [Sharing](../src/components/ShareSocialMedia/index.tsx) | `Modal`, `useToast`, horizontally scrolling desktop actions | Controlled `Dialog.Root` with `open` and `onOpenChange`, plus `createToaster` and `Toaster`. The action grid has three columns on small screens and four from `md`. |
+| [Images](../src/components/Image/index.tsx) | Chakra wrapper with a prop allowlist | `Box asChild` styles `next/image` with automatic height. About uses `preload` and CSS `objectFit`. The Roadmap image can use the available width. |
+
+[About](../src/pages/about.tsx) now returns page and job data directly from `getStaticProps` instead of reading the hydrated query cache. The server [sanitizes CMS HTML](../src/utils/sanitizeContent.ts) before serialization. [Scoped CSS](../src/styles/pages/about.styles.tsx) restores link underlines and list markers. Check the sanitizer allowlist when introducing new CMS markup.
+
+## Visual checks on a production build
+
+Compare English and Portuguese against the baseline at mobile and desktop widths, using the same browser and content.
+
+- Reload around the 576 px navigation breakpoint. Watch for a layout jump during hydration, duplicate underlines, or focus loss after Escape.
+- Compare heading gradients and wrapping, tag spacing, the 120 px portrait width limit, Roadmap overflow and the [footer’s 44 px link targets](../src/components/Footer/index.tsx).
+- On a short viewport, check that all share links remain reachable. Test clipboard success and denial, then confirm Escape restores focus to the share button.
+
+The [browser scenarios](../cypress/e2e/quality) cover navigation, content and sharing. Component snapshots alone cannot establish visual parity.

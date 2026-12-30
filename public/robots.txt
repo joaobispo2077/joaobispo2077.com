@@ -3,3 +3,5 @@ Allow: /
 
 User-agent: Googlebot
 Disallow: /api/
+
+Sitemap: https://joaobispo2077.com/sitemap.xml

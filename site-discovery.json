@@ -1,0 +1,7 @@
+{
+  "productionOrigin": "https://joaobispo2077.com",
+  "uatHostname": "www.joaobispo.dev",
+  "defaultLocale": "en-us",
+  "locales": ["en-us", "pt-br"],
+  "pages": ["/", "/about", "/roadmap", "/projects", "/think", "/blog/posts"]
+}

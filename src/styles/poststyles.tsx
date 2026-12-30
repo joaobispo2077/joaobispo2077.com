@@ -28,12 +28,13 @@ export const Post = styled.div`
   }
 `;
 
-export const Content = styled.main`
+export const Content = styled.article`
   margin-top: 2rem;
   line-height: 2rem;
   font-size: 1.125rem;
   color: ${gray};
-  overflow-x: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
 
   h1,
   h2,
@@ -58,8 +59,7 @@ export const Content = styled.main`
     font-size: 1.25rem;
   }
 
-  p,
-  ul {
+  p {
     margin: 1.5rem 0;
   }
 
@@ -76,15 +76,10 @@ export const Content = styled.main`
     }
   }
 
-  ul {
-    padding-left: 1.5rem;
-
-    li {
-      margin: 0.5rem 0;
-    }
-  }
-
+  ul,
   ol {
+    /* Keep browser numbering and nested bullets through Chakra's list reset. */
+    list-style: revert;
     padding-left: 1.5rem;
     margin: 1.5rem 0;
 

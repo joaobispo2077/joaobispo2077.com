@@ -1,6 +1,6 @@
-import { Droppable } from 'react-beautiful-dnd';
+import { useDroppable } from '@dnd-kit/react';
 
-import { KanbanCard, KanbanCardData } from '../KanbanCard';
+import { KanbanCard, type KanbanCardData } from '../KanbanCard';
 
 import { Container } from './styles';
 
@@ -16,28 +16,32 @@ export interface KanbanCardListProps {
   index: number;
 }
 
-export const KanbanCardList = ({ cardList, index }: KanbanCardListProps) => {
+export function KanbanCardList({ cardList, index }: KanbanCardListProps) {
+  const { id, title, cards, done } = cardList;
+  // Empty columns must stay reachable, but a specific card wins on overlap.
+  const { ref } = useDroppable({
+    id,
+    accept: 'task',
+    collisionPriority: -1,
+    data: { column: title },
+  });
+
   return (
-    <Container done={cardList.done ? cardList.done : false}>
+    <Container done={done} aria-label={title}>
       <header>
-        <h2>{cardList.title}</h2>
+        <h2>{title}</h2>
       </header>
-      <Droppable droppableId={String(index)}>
-        {(provided) => (
-          // isDraggingOver={snapshot.isDraggingOver}
-          <ul ref={provided.innerRef}>
-            {cardList.cards.map((card, index) => (
-              <KanbanCard
-                index={index}
-                {...provided.droppableProps}
-                key={String(card?.id)}
-                card={card}
-              />
-            ))}
-            {provided.placeholder}
-          </ul>
-        )}
-      </Droppable>
+      <ul ref={ref} data-column={index}>
+        {cards.map((card, position) => (
+          <KanbanCard
+            key={card.id}
+            index={position}
+            card={card}
+            group={id}
+            column={title}
+          />
+        ))}
+      </ul>
     </Container>
   );
-};
+}

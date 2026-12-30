@@ -3,12 +3,41 @@ export const homeTranslation = {
 };
 
 export const blogTranslation = {
+  readingProgress: 'Reading progress',
+  postedAt: 'Posted at',
+  scrollableTable: 'Scrollable table',
+  onThisPage: 'On this page',
+  sections: 'sections',
+  readingTime: 'Reading time',
+  code: 'Code',
+  terminal: 'Terminal',
+  output: 'Terminal output',
+  infrastructureDiff: 'Infrastructure diff',
+  line: 'line',
+  lines: 'lines',
+  added: 'added',
+  removed: 'removed',
+  scrollCode: 'Scroll for more lines',
+  wrap: 'Wrap lines',
+  unwrap: 'Unwrap lines',
+  copyCode: 'Copy code',
+  copyBlock: 'Copy block',
+  copyOutput: 'Copy output',
+  copyCommand: 'Copy command',
+  copyTable: 'Copy table as Markdown',
+  copied: 'Copied',
+  copyError: 'Automatic copy failed. Copy the selected text manually.',
+  close: 'Close',
+  scrollColumns: 'Scroll for all {count} columns',
+  scrollTableHint: 'Scroll horizontally',
   title: 'Continous sharing knowledge',
   description: 'A blog about learning, career and software development.',
   seeAllPosts: 'All posts',
 };
 
 export const socialMediaSharingArticleTranslation = {
+  sharePost: 'Share post',
+  copyFailed: 'Could not copy the link. Select the link to copy it manually.',
   copy: 'Copy',
   copied: 'Copied',
   copiedDescription: 'Link copied to clipboard',
@@ -17,10 +46,17 @@ export const socialMediaSharingArticleTranslation = {
 };
 
 export const navbarTranslation = {
+  openNavigation: 'Open navigation',
   home: 'Home',
   about: 'About',
   blog: 'Blog',
   roadmap: 'Roadmap',
+};
+
+export const notFoundTranslation = {
+  title: 'Page not found',
+  description: 'This page may have moved or is no longer available.',
+  blog: 'Back to the blog',
 };
 
 export const aboutTranslation = {

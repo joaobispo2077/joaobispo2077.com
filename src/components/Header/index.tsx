@@ -1,16 +1,14 @@
 import { FunctionComponent } from 'react';
 
-import { Box, Heading } from '@chakra-ui/react';
-import { useRouter } from 'next/router';
+import { Box, Link } from '@chakra-ui/react';
+import NextLink from 'next/link';
+
+import { useTranslation } from '@src/hooks/useTranslation';
 
 import { Navbar } from '../Navigation';
 
 export const Header: FunctionComponent = () => {
-  const router = useRouter();
-
-  const handleNavigateToHome = () => {
-    router.push('/');
-  };
+  const { locale, navbarTranslation } = useTranslation();
 
   return (
     <Box
@@ -23,16 +21,20 @@ export const Header: FunctionComponent = () => {
       justifyContent={'space-between'}
       backgroundColor="brand.background"
     >
-      <Heading
-        as="span"
+      <Link
+        asChild
+        aria-label={`JB ${navbarTranslation.home}`}
         fontSize="2rem"
+        fontFamily="heading"
         fontWeight="bold"
+        lineHeight="shorter"
         color="brand.primary"
-        _hover={{ cursor: 'pointer' }}
-        onClick={handleNavigateToHome}
+        _hover={{ textDecoration: 'none' }}
       >
-        JB
-      </Heading>
+        <NextLink href="/" locale={locale}>
+          JB
+        </NextLink>
+      </Link>
       <Navbar />
     </Box>
   );

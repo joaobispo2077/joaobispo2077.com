@@ -17,15 +17,20 @@ export const Tags: FunctionComponent<TagsProps> = ({ tags = [], ...rest }) => {
       {...rest}
     >
       {tags.map((tag) => (
-        <Tag
+        <Tag.Root
           size="md"
           key={tag}
           variant="solid"
-          colorScheme={'whiteAlpha'}
+          background="rgba(255, 255, 255, .36)"
+          minHeight="1.5rem"
+          px={2}
+          fontSize="sm"
+          borderRadius="md"
+          color="brand.primary"
           textTransform="lowercase"
         >
-          {tag}
-        </Tag>
+          <Tag.Label>{tag}</Tag.Label>
+        </Tag.Root>
       ))}
     </Flex>
   );

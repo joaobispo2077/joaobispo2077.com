@@ -2,6 +2,8 @@ import { FunctionComponent } from 'react';
 
 import { Flex, Link, Text, VStack } from '@chakra-ui/react';
 
+import { getExternalWebsite } from '@src/utils/getExternalWebsite';
+
 export type JobProps = {
   role: string;
   company: string;
@@ -22,16 +24,14 @@ export const Job: FunctionComponent<JobProps> = ({
   website,
   time,
 }) => {
-  const jobWebsite = website
-    ? `https://${String(company).toLowerCase()}.com`
-    : `https://www.google.com.br/search?q=${String(company).toLowerCase()}`;
+  const jobWebsite = getExternalWebsite(website, company);
 
   return (
     <VStack key={role} as="li" width="100%" alignItems="flex-start">
       <Text as="p" fontSize="large" color="brand.primary" fontWeight="bold">
         {role}
       </Text>
-      <Flex as="p" fontSize="medium" color="brand.secondary">
+      <Flex fontSize="medium" color="brand.secondary">
         <Link
           fontSize="medium"
           color="brand.primary"
@@ -50,7 +50,7 @@ export const Job: FunctionComponent<JobProps> = ({
         <Text marginX="0.5rem">&bull;</Text>
         <Text as="p">{location}</Text>
       </Flex>
-      <Flex as="p" fontSize="medium" color="brand.secondary">
+      <Flex fontSize="medium" color="brand.secondary">
         <Text as="p">{startedAt}</Text>
         <Text marginX="0.5rem">&mdash;</Text>
         <Text as="p">{endedAt}</Text>

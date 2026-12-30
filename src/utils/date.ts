@@ -4,7 +4,7 @@ export type ManipulateDatesSignature = (
 ) => number;
 
 export function formatDate(
-  date: Date,
+  date: string | Date,
   locale: string | string[] | undefined = 'en-us',
   options: Intl.DateTimeFormatOptions = {},
 ): string {
