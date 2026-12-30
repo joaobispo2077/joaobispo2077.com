@@ -78,8 +78,20 @@ export function KanbanBoard({ taskStatuses }: KanbanBoardProps) {
       onDragOver={(event) => {
         setColumns((current) => move(current, event));
       }}
-      onDragEnd={({ canceled, operation }) => {
-        if (canceled || !operation.target) setColumns(beforeDrag.current);
+      onDragEnd={({ canceled, operation }, manager) => {
+        if (!canceled && operation.target) return;
+        setColumns(beforeDrag.current);
+
+        // A keyboard rollback can remount the handle without a drop animation.
+        // Resolve it by ID after React has committed the original column.
+        const id = operation.source?.id;
+        if (id != null && operation.activatorEvent instanceof KeyboardEvent) {
+          void manager.renderer.rendering.then(() => {
+            const handle = manager.registry.draggables.get(id)?.handle;
+            if (handle instanceof HTMLElement)
+              handle.focus({ preventScroll: true });
+          });
+        }
       }}
     >
       <Container>

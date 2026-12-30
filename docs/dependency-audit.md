@@ -63,10 +63,11 @@ File matching checks compared 3,232 pattern and path combinations. Both sync and
 
 After the ESLint and native DOMException update, a clean Windows install completed without deprecation warnings. The full dependency tree check and both audits passed with zero findings. All 11 quality gates passed with eight tooling tests, 33 Jest tests and 86.19% line coverage. Chrome completed all 23 Cypress journeys (0 retried). All 27 accessibility scans and 198 discovery checks passed. The page chunks measured 159,708 bytes under the 300,000-byte limit. See the generated `reports/quality/report.md` for the current run.
 
-The checks used a modified checkout based on `33fbac2c3fdc1d6e35373a089903299c114b369e`. No release, remote tag, deployment or live schema introspection was performed.
+Those local checks used a modified checkout based on `33fbac2c3fdc1d6e35373a089903299c114b369e`. That initial run used local schema fixtures. The subsequent [release candidate](migration.md#regenerating-graphql) also exercised the live GitHub and CMS schemas.
 
 | SHA-256 of `package-lock.json` | Digest |
 | --- | --- |
 | Before audit fixes | `e34a45b64b21aef96a312aa04c141a725ea98b6fde8bc02756cd0762cc22a509` |
 | After audit fixes | `c7127fec066f97dd5a4cb81877520fb217eee7ed0726bb4b5d1874b1837be2f7` |
 | After ESLint and native DOMException | `8afc13943294723377304640df05f022af8921d040660e4ecb65a3f193891675` |
+| Release candidate with GraphQL 16.16.0 (Git LF) | `ab2681481e8b7b24fc160e74682fcaacd3be1530e4be8e41fbc2daf676dc0333` |

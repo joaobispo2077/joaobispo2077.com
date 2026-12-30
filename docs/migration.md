@@ -11,7 +11,7 @@ This migration keeps the Pages Router, English as the default locale, Brazilian 
 | React and React DOM | 18.2.0 | 19.3.1 | Automatic JSX transform and current React typings. Components use the new Chakra and Motion APIs, with explicit focus restoration in interactive overlays. |
 | Chakra UI and animation | Chakra 2.3.5 and Framer Motion 6.5.1 | Chakra 3.38.0 and Motion 15.0.3 | System tokens, compound controls, portal-based dialogs, `asChild` links and scoped content styles. |
 | Roadmap | react-beautiful-dnd 13.1.1 | @dnd-kit/react, dom and helpers 0.5.4 | A provider handles pointer and keyboard input. Sortable cards move between column lists. Local edits revert on cancel or reload. |
-| GraphQL and urql | 16.6.0 and 3.0.3 | 17.2.0 and 5.0.5 | Clients keep the cache, SSR and fetch exchanges. Modern urql handles deduplication internally. |
+| GraphQL and urql | 16.6.0 and 3.0.3 | 16.16.0 and 5.0.5 | Clients keep the cache, SSR and fetch exchanges. Modern urql handles deduplication internally. |
 | GraphQL Code Generator | CLI 2.13.1 | CLI 8.0.1 | Generate operation types and urql hooks. Preserve runtime locale enum values and represent dates and URIs as strings. |
 | Article processing | highlight.js 10.7.3 and parse5 7.3.0 | highlight.js 11.13.0 and parse5 8.1.1 | Sanitize CMS markup before highlighting. The code reader keeps inline examples and scrolls after 50 lines. |
 | TypeScript and ESLint | 4.8.4 and 8.24.0 | 6.0.3 and 10.17.0 | Bundler module resolution, separate Cypress type scope, flat ESLint configuration and explicit lint gate. |
@@ -29,7 +29,7 @@ The new Think, Uses and Feedbacks components remain disconnected from the route 
 
 ### Drag and drop
 
-The [React dnd-kit API](https://dndkit.com/react/guides/migration/) replaces the former context and render props. The [board](../src/components/Kanban/KanbanBoard/index.tsx) saves a snapshot when dragging starts. A cancelled drag or a drop outside a valid target restores it. Reloading replaces the local draft with CMS data. This interaction does not write to the CMS.
+The [React dnd-kit API](https://dndkit.com/react/guides/migration/) replaces the former context and render props. The [board](../src/components/Kanban/KanbanBoard/index.tsx) saves a snapshot when dragging starts. A cancelled drag or a drop outside a valid target restores it. When Escape returns a card to its original column, React can recreate the button without a drop animation. The board looks up the new handle by ID after rendering and returns keyboard focus without scrolling. The keyboard test covers both dropping and cancelling. Reloading replaces the local draft with CMS data. This interaction does not write to the CMS.
 
 The old mouse simulation started a new pickup while the previous drop was still animating. It also scrolled the handle into the top edge of the auto-scroll region. The Cypress scenario now waits for the inert placeholder to disappear and measures both targets in the viewport. It sends intermediate pointer positions across animation frames and checks the resulting column for each input method. The two language cases passed three consecutive runs each in Chrome with retries disabled.
 
@@ -39,7 +39,9 @@ Test with mouse, touch and keyboard. Focus the handle, press Space, move with th
 
 [Operation generation changed](https://the-guild.dev/graphql/codegen/docs/migration/operations-and-client-preset-from-5-0). Using both the old schema-wide TypeScript plugin and the new operations plugin in a single output declared `Locale` twice. The [configuration](../codegen.graphql.yml) now uses `typescript-operations` and `typescript-urql`, with native enums, `urql#gql` and explicit scalar mappings. `Locale.En` and `Locale.PtBr` are runtime values used by the locale parser.
 
-The local quality build uses versioned GraphQL files and skips the live prebuild. To verify a schema change with authorized credentials, run `npm run codegen:graphql`, review the generated diff and run `npm run typecheck` plus the full candidate. The normal `npm run build` also runs code generation. Keep `graphql-tag` available while the versioned documents still import it.
+The local quality build uses versioned GraphQL files and skips the live prebuild. To verify a schema change with authorized credentials, run `npm run codegen:graphql`, review the generated diff and run `npm run typecheck` plus the full candidate. The normal `npm run build` also runs code generation. Both generated clients now import `gql` from `urql`. Only the development tools still need `graphql-tag`.
+
+The [first preview for PR #25](https://github.com/joaobispo2077/joaobispo2077.com/pull/25) exposed a compatibility issue with GraphQL.js 17.2.0. GitHub deprecates eight fields on implementations while the corresponding interface fields remain active, including `Project.id` on `Node`. Version 17 rejected the schema before generating any operations. Keep 16.16.0 pinned until both live schemas pass generation and type checking with a newer version. Leave schema validation enabled. The regenerated files contain only the operation types and hooks we use. The three GitHub and five CMS queries matched the previous documents after parsing and printing them with GraphQL.js.
 
 ### ESLint 10 and the native DOMException
 
