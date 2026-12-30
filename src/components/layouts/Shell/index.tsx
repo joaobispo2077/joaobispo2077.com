@@ -1,7 +1,7 @@
 import { FunctionComponent, ReactNode } from 'react';
 
 import { Box } from '@chakra-ui/react';
-import { LayoutGroup } from 'framer-motion';
+import { LayoutGroup } from 'motion/react';
 
 import { useShell } from '@src/hooks/useShell';
 

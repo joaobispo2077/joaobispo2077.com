@@ -1,131 +1,96 @@
-import React, {
-  FunctionComponent,
-  useEffect,
-  useState,
-  useCallback,
-} from 'react';
+import { useRef, useState } from 'react';
 
 import {
-  DragDropContext,
-  DraggableLocation,
-  DropResult,
-} from 'react-beautiful-dnd';
+  Accessibility,
+  type DragStartEvent,
+  type DragOverEvent,
+  type DragEndEvent,
+} from '@dnd-kit/dom';
+import { move } from '@dnd-kit/helpers';
+import { DragDropProvider } from '@dnd-kit/react';
 
-import { KanbanCardsContext } from '@src/contexts/KanbanCardsContext';
+import { useTranslation } from '@src/hooks/useTranslation';
 
-import { KanbanCardListData, KanbanCardList } from '../KanbanCardList';
+import { KanbanCardList, type KanbanCardListData } from '../KanbanCardList';
 
 import { Container } from './styles';
-
-interface DropItem {
-  cardIndex: number;
-  columnIndex: number;
-}
 
 export type KanbanBoardProps = {
   taskStatuses: KanbanCardListData[];
 };
 
-interface DropItem {
-  cardIndex: number;
-  columnIndex: number;
+function cardsByStatus(statuses: KanbanCardListData[]) {
+  return Object.fromEntries(statuses.map(({ id, cards }) => [id, cards]));
 }
 
-const isDropInActualPosition = (
-  source: DraggableLocation,
-  target: DraggableLocation,
-): boolean => {
-  const isSameIndex = source.index === target.index;
-  const isSameColumn = source.droppableId === target.droppableId;
-
-  const isSameCard = isSameIndex && isSameColumn;
-  return isSameCard;
-};
-
-export const KanbanBoard: FunctionComponent<KanbanBoardProps> = ({
-  taskStatuses,
-}) => {
-  const [isWindowReady, setIsWindowReady] = useState(false);
-
-  const [cardlists, setCardLists] = useState<KanbanCardListData[]>(
-    taskStatuses as KanbanCardListData[],
-  );
-
-  const moveCard = useCallback(
-    (
-      from: DropItem,
-      to: DropItem,
-      cards: KanbanCardListData[] | undefined,
-    ): void => {
-      if (!cards) {
-        return;
-      }
-
-      const newCardList = Array.from(cards);
-
-      const dragged = newCardList[from.columnIndex].cards[from.cardIndex];
-      if (!dragged) {
-        return;
-      }
-
-      newCardList[from.columnIndex].cards.splice(from.cardIndex, 1);
-
-      newCardList[to.columnIndex].cards.splice(to.cardIndex, 0, dragged);
-
-      setCardLists(newCardList);
+function announcements(portuguese: boolean) {
+  return Accessibility.configure({
+    screenReaderInstructions: {
+      draggable: portuguese
+        ? 'Pressione espaço para pegar o cartão. Use as setas para mover, espaço para soltar ou Esc para cancelar.'
+        : 'Press Space to pick up the card. Use the arrow keys to move, Space to drop or Escape to cancel.',
     },
-    [],
-  );
-
-  const onDragEnd = useCallback(
-    (result: DropResult) => {
-      const { source, destination, draggableId } = result;
-
-      if (!destination) {
-        return;
-      }
-
-      if (isDropInActualPosition(source, destination)) {
-        return;
-      }
-
-      console.debug('draggableId!', draggableId);
-
-      const draggedItem = {
-        cardIndex: source.index,
-        columnIndex: Number(source.droppableId),
-      };
-
-      const droppedItem = {
-        cardIndex: destination.index,
-        columnIndex: Number(destination.droppableId),
-      };
-
-      moveCard(draggedItem, droppedItem, cardlists);
+    announcements: {
+      dragstart({ operation: { source } }: DragStartEvent) {
+        if (!source) return;
+        return portuguese
+          ? `Cartão selecionado: ${source.data.title}.`
+          : `Picked up ${source.data.title}.`;
+      },
+      dragover({ operation: { source, target } }: DragOverEvent) {
+        if (source?.id === target?.id) return;
+        if (target) {
+          return target.data.title
+            ? `${target.data.column}, ${target.data.title}.`
+            : target.data.column;
+        }
+        return portuguese ? 'Fora do quadro.' : 'Outside the board.';
+      },
+      dragend({ operation: { source, target }, canceled }: DragEndEvent) {
+        if (!target || !source || canceled)
+          return portuguese ? 'Movimento cancelado.' : 'Move canceled.';
+        return portuguese
+          ? `${source.data.title} movido para ${target.data.column}.`
+          : `Dropped ${source.data.title} in ${target.data.column}.`;
+      },
     },
-    [cardlists, moveCard],
-  );
+  });
+}
 
-  useEffect(() => {
-    setIsWindowReady(true);
-  }, []);
+export function KanbanBoard({ taskStatuses }: KanbanBoardProps) {
+  const { locale } = useTranslation();
+  const [columns, setColumns] = useState(() => cardsByStatus(taskStatuses));
+  const [previousStatuses, setPreviousStatuses] = useState(taskStatuses);
+  const beforeDrag = useRef(columns);
 
-  const canRenderBoard = cardlists && cardlists.length > 0 && isWindowReady;
+  // The roadmap is a local playground. New CMS or locale data replaces the draft.
+  if (taskStatuses !== previousStatuses) {
+    setPreviousStatuses(taskStatuses);
+    setColumns(cardsByStatus(taskStatuses));
+  }
 
   return (
-    <KanbanCardsContext.Provider value={{ cardlists, moveCard }}>
-      <DragDropContext onDragEnd={onDragEnd}>
-        <Container>
-          {canRenderBoard &&
-            cardlists.map((cardList, index) => (
-              <KanbanCardList
-                index={index}
-                key={cardList.title}
-                cardList={cardList}
-              />
-            ))}
-        </Container>
-      </DragDropContext>
-    </KanbanCardsContext.Provider>
+    <DragDropProvider
+      plugins={(defaults) => [...defaults, announcements(locale === 'pt-br')]}
+      onDragStart={() => {
+        beforeDrag.current = columns;
+      }}
+      onDragOver={(event) => {
+        setColumns((current) => move(current, event));
+      }}
+      onDragEnd={({ canceled, operation }) => {
+        if (canceled || !operation.target) setColumns(beforeDrag.current);
+      }}
+    >
+      <Container>
+        {taskStatuses.map((status, index) => (
+          <KanbanCardList
+            index={index}
+            key={status.id}
+            cardList={{ ...status, cards: columns[status.id] }}
+          />
+        ))}
+      </Container>
+    </DragDropProvider>
   );
-};
+}

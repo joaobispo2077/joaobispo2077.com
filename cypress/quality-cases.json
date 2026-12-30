@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "id": "NAV-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["home"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["home"]}
+      ]
+    },
+    {
+      "id": "NAV-02",
+      "variants": [
+        {"locale": "en-us", "viewport": "mobile", "a11y": ["home-mobile", "mobile-menu-open"]},
+        {"locale": "pt-br", "viewport": "mobile", "a11y": ["home-mobile", "mobile-menu-open"]}
+      ]
+    },
+    {
+      "id": "NAV-03",
+      "variants": [
+        {"locale": "pt-br", "viewport": "desktop", "a11y": []}
+      ]
+    },
+    {
+      "id": "ABOUT-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["about"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["about-fallback"]}
+      ]
+    },
+    {
+      "id": "ROAD-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["roadmap"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["roadmap"]}
+      ]
+    },
+    {
+      "id": "ROAD-02",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": []},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": []}
+      ]
+    },
+    {
+      "id": "BLOG-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["blog-index"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["blog-index"]}
+      ]
+    },
+    {
+      "id": "BLOG-02",
+      "variants": [
+        {"locale": "en-us", "viewport": "mobile", "a11y": ["blog-article-markdown", "blog-article-html"]},
+        {"locale": "pt-br", "viewport": "mobile", "a11y": ["blog-article-markdown", "blog-article-html"]}
+      ]
+    },
+    {
+      "id": "BLOG-03",
+      "variants": [
+        {"locale": "en-us", "viewport": "mobile", "a11y": ["share-dialog", "clipboard-denied"]},
+        {"locale": "pt-br", "viewport": "mobile", "a11y": ["share-dialog", "clipboard-denied"]}
+      ]
+    },
+    {
+      "id": "BLOG-04",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["article-not-found"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["article-not-found", "article-translation-not-found"]}
+      ]
+    },
+    {
+      "id": "PROJECTS-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["projects"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["projects"]}
+      ]
+    },
+    {
+      "id": "THINK-01",
+      "variants": [
+        {"locale": "en-us", "viewport": "desktop", "a11y": ["think"]},
+        {"locale": "pt-br", "viewport": "desktop", "a11y": ["think"]}
+      ]
+    }
+  ]
+}

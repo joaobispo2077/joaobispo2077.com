@@ -1,4 +1,4 @@
-include .env.local
+-include .env.local
 
 release:
-  GITHUB_TOKEN=${GITHUB_TOKEN} yarn release
+	GITHUB_TOKEN=${GITHUB_TOKEN} npm run release

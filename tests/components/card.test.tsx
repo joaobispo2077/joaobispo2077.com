@@ -3,10 +3,11 @@ import React, { ReactElement } from 'react';
 import { ChakraProvider } from '@chakra-ui/react';
 import { render, screen } from '@testing-library/react';
 
+import { theme } from '@src/styles/theme';
 import { Card } from '@src/components/Card';
 
 function renderWithProviders(ui: ReactElement) {
-  return render(<ChakraProvider>{ui}</ChakraProvider>);
+  return render(<ChakraProvider value={theme}>{ui}</ChakraProvider>);
 }
 
 describe('Card component', () => {
@@ -40,4 +41,3 @@ describe('Card component', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 });
-

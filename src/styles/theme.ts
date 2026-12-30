@@ -1,4 +1,4 @@
-import { extendTheme } from '@chakra-ui/react';
+import { createSystem, defaultConfig } from '@chakra-ui/react';
 
 export const brandColors = {
   yellow: '#ffff80',
@@ -15,10 +15,28 @@ export const brandColors = {
   command: 'rgba(255, 255, 255, 0.05)',
 } as const;
 
-const colors = {
-  brand: brandColors,
-} as const;
+const brand = Object.fromEntries(
+  Object.entries(brandColors).map(([name, value]) => [name, { value }]),
+);
 
-export const theme = extendTheme({
-  colors,
+const systemFont =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif';
+
+export const theme = createSystem(defaultConfig, {
+  globalCss: {
+    body: {
+      bg: 'brand.background',
+      color: 'brand.primary',
+      lineHeight: 1.5,
+    },
+  },
+  theme: {
+    tokens: {
+      colors: { brand },
+      fonts: {
+        heading: { value: systemFont },
+        body: { value: systemFont },
+      },
+    },
+  },
 });

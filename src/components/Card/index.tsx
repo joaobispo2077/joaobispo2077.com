@@ -17,7 +17,7 @@ export const Card: FunctionComponent<CardProps> = ({ children, ...rest }) => {
       width="100%"
       borderRadius="lg"
       padding="1rem"
-      opacity="0.75"
+      opacity="0.85"
       transition="background-color, opacity, transform 0.4s ease-in-out"
       _hover={{
         cursor: 'pointer',

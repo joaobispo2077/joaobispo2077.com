@@ -1,8 +1,10 @@
 import { css } from '@emotion/react';
 
+import { readerStyles } from './readerStyles';
 import { brandColors } from './theme';
 
 export const postsMarkdownStyles = css`
+  ${readerStyles}
   h1,
   h2,
   h3,
@@ -55,41 +57,19 @@ export const postsMarkdownStyles = css`
     position: relative;
     overflow-x: auto;
     max-width: 100%;
-    margin: 1.5rem 0;
+    margin: 0;
     border: 1px solid ${brandColors.hover};
     border-radius: 0.5rem;
     -webkit-overflow-scrolling: touch;
-    background: linear-gradient(
-      to right,
-      transparent 0%,
-      transparent 92%,
-      rgba(255, 255, 255, 0.08) 100%
-    );
   }
 
-  .markdown-table-wrapper::after {
-    content: 'Scroll horizontally →';
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.25rem;
-    font-size: 0.75rem;
-    color: ${brandColors.secondary};
-    background: rgba(0, 0, 0, 0.55);
-    padding: 0.1rem 0.4rem;
-    border-radius: 0.25rem;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(2px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-
-  .markdown-table-wrapper.is-scrollable.is-at-start::after {
-    opacity: 1;
-    transform: translateY(0);
+  .markdown-table-wrapper:focus-visible {
+    outline: 2px solid ${brandColors.cyan};
+    outline-offset: 2px;
   }
 
   .markdown-table-wrapper table {
-    width: max-content;
+    width: 100%;
     min-width: 100%;
     margin: 0;
     border: 0;
@@ -98,5 +78,15 @@ export const postsMarkdownStyles = css`
   .markdown-table-wrapper th,
   .markdown-table-wrapper td {
     white-space: normal;
+    overflow-wrap: normal;
+    min-width: 6.125rem;
+    p {
+      margin: 0;
+    }
+    code {
+      padding: 0.12rem 0.25rem;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
   }
 `;

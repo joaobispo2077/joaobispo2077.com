@@ -28,7 +28,7 @@ function App({ Component, pageProps }: AppProps<CustomApp>) {
       <VercelAnalyticsProvider />
       <UrqlProvider value={GithubClient}>
         <UrqlProvider value={ContentManagementClient}>
-          <ChakraProvider theme={theme}>
+          <ChakraProvider value={theme}>
             <ShellProvider>
               <Shell>
                 <Component {...pageProps} />

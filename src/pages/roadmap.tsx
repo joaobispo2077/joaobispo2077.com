@@ -61,6 +61,8 @@ const RoadmapPage: NextPage = () => {
         <Heading
           as="h1"
           fontSize="5xl"
+          fontWeight="bold"
+          lineHeight={{ base: '1.33', md: '1.2' }}
           color="brand.primary"
           {...generateTextLinearGradient('yellow', 'red')}
           whiteSpace="pre-wrap"
@@ -80,7 +82,7 @@ const RoadmapPage: NextPage = () => {
           width="100%"
           direction="column"
           justifyContent="center"
-          alignItems="center"
+          alignItems="flex-start"
           paddingX="1rem"
         >
           <KanbanBoard
@@ -102,6 +104,8 @@ const RoadmapPage: NextPage = () => {
           <Heading
             as="h2"
             fontSize="4xl"
+            fontWeight="bold"
+            lineHeight="shorter"
             color="brand.primary"
             {...generateTextLinearGradient('background', 'orange')}
             whiteSpace="pre-wrap"
@@ -110,14 +114,10 @@ const RoadmapPage: NextPage = () => {
             {roadmapTranslation.titleTimeManage}
           </Heading>
           <Image
-            priority={true}
             src="/assets/images/The-Eisenhower-Decision-Matrix.png"
             title={roadmapTranslation.titleTimeManage}
             alt={roadmapTranslation.imageTimeManageDescription}
-            maxWidth={800}
-            maxHeight={800}
-            minWidth={300}
-            minHeight={300}
+            maxWidth="100%"
             width={320}
             height={320}
             borderRadius={8}
