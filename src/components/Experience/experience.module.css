@@ -123,6 +123,8 @@
     content: '';
     position: absolute;
     inset: 0;
+    /* Fractional zoom can expose the tint beyond the WebP. Clip only its empty margin. */
+    clip-path: inset(2px);
     background: var(--tint, var(--ink));
     mix-blend-mode: multiply;
     opacity: 0;

@@ -1,3 +1,9 @@
+## [1.27.2](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.27.1...v1.27.2) (2026-12-31)
+
+### Bug Fixes
+
+* prevent colored seams around About logos at fractional zoom ([01edaf5](https://github.com/joaobispo2077/joaobispo2077.com/commit/01edaf5cd58653e32126d6b8ba6f8b3b4920057d))
+
 ## [1.27.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.27.0...v1.27.1) (2026-12-31)
 
 ### Bug Fixes
