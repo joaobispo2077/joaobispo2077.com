@@ -19,7 +19,6 @@ export const Header: FunctionComponent = () => {
       padding="1rem"
       display="flex"
       justifyContent={'space-between'}
-      backgroundColor="brand.background"
     >
       <Link
         asChild

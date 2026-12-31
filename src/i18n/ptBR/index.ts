@@ -57,7 +57,8 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Página não encontrada',
-  description: 'Desta vez, o Zeon apagou mais do que memórias. Confira o endereço ou tente outra página.',
+  heading: 'Não entre em pânico.',
+  description: 'Página não encontrada. Procurei em 42 galáxias.',
   home: 'Ir para o início',
   blog: 'Voltar ao blog',
 };

@@ -55,7 +55,8 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Page not found',
-  description: 'Zeon erased more than memories this time. Check the address or try another page.',
+  heading: 'Don’t panic.',
+  description: 'Page not found. I checked 42 galaxies.',
   home: 'Go home',
   blog: 'Back to the blog',
 };

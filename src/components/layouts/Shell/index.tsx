@@ -17,6 +17,8 @@ export const Shell: FunctionComponent<{
     <Box
       height="100%"
       width="100%"
+      position="relative"
+      isolation="isolate"
       backgroundColor="brand.background"
       display="flex"
       flexDirection="column"
