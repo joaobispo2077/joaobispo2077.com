@@ -68,6 +68,7 @@
 
 /* Shared 3 × 2 monochrome sheet. Match the wordmarks' optical weight to the icons. */
 .mark {
+  position: relative;
   width: var(--size);
   aspect-ratio: 1;
   background: url('/assets/images/organization-ink.webp') var(--cell) / 300%
@@ -79,33 +80,39 @@
 
 /* Brighter tints keep text legible against the portfolio's near-black surface. */
 .entry[data-brand='guru'] {
+  --tint: linear-gradient(112deg, #4ebeff 12%, #9062fd 53%, #ff4477 89%);
   --cell: 0% 0%;
   --ink: #69baff;
   --wash: #69baff, #bc9aff 54%, #ff83a8;
 }
 .entry[data-brand='accenture'] {
+  --tint: linear-gradient(145deg, #cd7eff 10%, #a100ff 80%);
   --cell: 50% 0%;
   --ink: #cb8aff;
   --wash: #e4b4ff, #b36aff;
 }
 .entry[data-brand='ibm'] {
+  --tint: #4589ff;
   --cell: 100% 0%;
   --scale: 1.09, 0.9;
   --ink: #78a9ff;
   --wash: #c9e5ff, #5494ff;
 }
 .entry[data-brand='savelivez'] {
+  --tint: linear-gradient(140deg, #ff8181 10%, #ff3846 49%, #c50929 90%);
   --cell: 0% 100%;
   --scale: 0.84;
   --ink: #ff727d;
   --wash: #ffe4e5, #ff626d;
 }
 .entry[data-brand='ifsp'] {
+  --tint: radial-gradient(circle at 30.8% 19%, #ff4c52 9.5%, #38bd64 10%);
   --cell: 50% 100%;
   --ink: #68dc84;
   --wash: #68dc84, #ceeab7 55%, #ff817a;
 }
 .entry[data-brand='etec'] {
+  --tint: #93b4bf;
   --cell: 100% 100%;
   --scale: 1, 0.78;
   --ink: #9db9c3;
@@ -113,11 +120,30 @@
 }
 
 @media (forced-colors: none) {
+  .mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Keep subpixel rounding at the scaled sprite edges out of the tint. */
+    clip-path: inset(2px);
+    background: var(--tint, var(--ink));
+    mix-blend-mode: multiply;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .entry:is(:focus-within, :active) .mark::after {
+    opacity: 1;
+  }
+
   .entry[data-brand]:is(:focus-within, :active) a {
     color: var(--ink);
   }
 
   @media (hover: hover) {
+    .entry:hover .mark::after {
+      opacity: 1;
+    }
     .entry[data-brand]:hover a {
       color: var(--ink);
     }
@@ -143,6 +169,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .mark::after {
+    transition: opacity 180ms ease;
+  }
   .entry :is(.title, .degree, a) {
     transition: color 180ms ease;
   }
