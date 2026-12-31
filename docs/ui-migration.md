@@ -32,3 +32,16 @@ Next Image now styles the image element directly. The shared 120 px cap that sui
 The localized 404 keeps the header and footer, returns an actual HTTP 404 and stays out of search results. The approved full-page sky sits inside the shell behind the transparent header and footer. Only the 404 page requests the sky, Sun, planets and Marvin. The planet positions follow a clockwise arc with square-root spacing based on [mean solar distances](https://nssdc.gsfc.nasa.gov/planetary/factsheet/). Sizes are illustrative.
 
 The page serves pre-encoded WebPs directly. Below 950 CSS pixels it loads the mobile set (57,962 bytes), otherwise the desktop set (153,700 bytes). Check that only one set loads per fresh visit. The artwork is decorative and the localized error message remains real text. Test both keyboard recovery links, including the current locale, on mobile and desktop.
+
+### 404 image priority
+
+Marvin was the Largest Contentful Paint (LCP) element in all 36 local production-build baseline runs. Keep it eager with `fetchPriority="high"` and leave the other images at browser defaults. Don't preload a fixed desktop URL across both layouts.
+
+In a separate experiment, the same static page was served with three variations of the image priority hints. Seven cold Chrome 159 runs per variant and viewport used 5 Mbps down, 40 ms simulated latency, DPR 1 and no CPU throttling. The table reports median LCP in milliseconds. These are local comparisons, not field measurements.
+
+| Viewport | Default | High on Marvin | High on Marvin, low on Sun and planets |
+| --- | ---: | ---: | ---: |
+| 390 x 844 | 544 | 284 | 460 |
+| 1440 x 900 | 776 | 624 | 696 |
+
+Check the HTML and network waterfall after a framework upgrade. Only Marvin should have high image priority. Keep recovery links usable even if the artwork fails.
