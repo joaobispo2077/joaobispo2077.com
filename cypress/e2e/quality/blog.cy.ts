@@ -88,7 +88,10 @@ describe('Blog reading and sharing', () => {
       cy.contains('main h2', expected.guideHeading).should('be.visible');
     });
     const citation = `main a[href="${fixture.citationUrl}"]`;
-    cy.get(citation).should('be.visible');
+    cy.get(citation).should('be.visible').and(($link) => {
+      expect($link.css('text-decoration-line')).to.equal('underline');
+      expect($link.css('color')).not.to.equal($link.parent().css('color'));
+    });
 
     cy.get(articleTable).should(($wrapper) => {
       expect($wrapper.attr('tabindex')).to.equal('0');
