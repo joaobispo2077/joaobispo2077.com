@@ -14,7 +14,6 @@ export const Footer: FunctionComponent = () => {
       padding="1rem"
       display="flex"
       justifyContent={'space-between'}
-      backgroundColor="brand.background"
     >
       <HStack
         width="100%"

@@ -29,4 +29,6 @@ The [browser scenarios](../cypress/e2e/quality) cover navigation, content and sh
 
 Next Image now styles the image element directly. The shared 120 px cap that suits small avatars combined with flex stretching to crop the portrait. About overrides the cap locally and preserves the square aspect ratio. Verify the desktop and 390 px layouts in both languages.
 
-The localized 404 keeps the header and footer, returns an actual HTTP 404 and stays out of search results. Its decorative illustration of Zeon Bell from Gash Bell has an empty alt attribute. Test both keyboard recovery links, including the current locale, on mobile and desktop.
+The localized 404 keeps the header and footer, returns an actual HTTP 404 and stays out of search results. The approved full-page sky sits inside the shell behind the transparent header and footer. Only the 404 page requests the sky, Sun, planets and Marvin. The planet positions follow a clockwise arc with square-root spacing based on [mean solar distances](https://nssdc.gsfc.nasa.gov/planetary/factsheet/). Sizes are illustrative.
+
+The page serves pre-encoded WebPs directly. Below 950 CSS pixels it loads the mobile set (57,962 bytes), otherwise the desktop set (153,700 bytes). Check that only one set loads per fresh visit. The artwork is decorative and the localized error message remains real text. Test both keyboard recovery links, including the current locale, on mobile and desktop.
