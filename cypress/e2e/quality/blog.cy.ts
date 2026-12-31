@@ -205,6 +205,7 @@ describe('Blog reading and sharing', () => {
       const path = route(article(slug));
       cy.request({ url: path, failOnStatusCode: false }).its('status').should('eq', 404);
       visitQualityPage(path, { failOnStatusCode: false });
+      cy.title().should('match', /^404 . .+ \| João Bispo$/);
       cy.contains('main h1', copy.missing).should('be.visible');
       cy.contains('main p', copy.galaxies).should('be.visible');
       cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');

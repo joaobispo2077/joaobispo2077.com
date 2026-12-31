@@ -38,7 +38,7 @@ export default function NotFoundPage() {
   return (
     <>
       <Head>
-        <title>404 · {copy.title} | João Bispo</title>
+        <title>{`404 · ${copy.title} | João Bispo`}</title>
         <meta name="robots" content="noindex" />
       </Head>
       <div aria-hidden="true" className={styles.sky}>
