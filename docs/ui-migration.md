@@ -45,3 +45,9 @@ In a separate experiment, the same static page was served with three variations 
 | 1440 x 900 | 776 | 624 | 696 |
 
 Check the HTML and network waterfall after a framework upgrade. Only Marvin should have high image priority. Keep recovery links usable even if the artwork fails.
+
+### Moon and star detail on the 404
+
+The Moon is a CSS pseudo-element attached to Earth's picture. Its diameter is 27.3% of the picture width. The distance is compressed for legibility. The scene still uses 11 image requests, including one sky.
+
+Four small gradients vary the brightness of existing stars with opacity alone. The star positions are percentages of the source artwork. Keep the overlay aligned with the desktop cover crop, the mobile stretch and the center tile on tablets when changing the sky files. Check 509/510 px and 949/950 px. With reduced motion or forced colors enabled, the star field is static.

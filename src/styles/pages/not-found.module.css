@@ -41,6 +41,22 @@
   width: min(2.5vw, 4svh, 40.7px);
   opacity: 0.95;
 }
+/* Keep the Moon attached to Earth's box at every viewport size. */
+.Earth::after {
+  content: '';
+  position: absolute;
+  right: 126%;
+  bottom: 99%;
+  width: 27.3%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 27%, #3335 9%, transparent 14%),
+    radial-gradient(circle at 54% 60%, #1116 12%, transparent 18%),
+    radial-gradient(circle at 22% 54%, #3335 7%, transparent 12%),
+    radial-gradient(circle at 22% 32%, #fafafa, #b6b6b8 37%, #68686d 55%, #232328 72%, #101014);
+}
+
 .Mars {
   left: 15.35%;
   top: 44%;
@@ -326,5 +342,85 @@
   }
   .home {
     border: 1px solid;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  48% { opacity: 0.54; }
+}
+
+/* Match the star map's cover crop, then its stretched and tiled mobile layouts. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .sky {
+    container-type: size;
+  }
+  .twinkles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, 160cqh);
+    aspect-ratio: 8 / 5;
+  }
+  .twinkles span {
+    position: absolute;
+    width: 3.5%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(#09090b 14%, transparent 68%);
+    animation: twinkle 5.3s ease-in-out infinite;
+  }
+  .twinkles span:nth-child(1) {
+    left: 6.19%;
+    top: 51.38%;
+  }
+  .twinkles span:nth-child(2) {
+    left: 78.93%;
+    top: 46.6%;
+    animation-duration: 6.7s;
+    animation-delay: -3s;
+  }
+  .twinkles span:nth-child(3) {
+    left: 48.55%;
+    top: 82.19%;
+    animation-duration: 4.8s;
+    animation-delay: -1s;
+  }
+  .twinkles span:nth-child(4) {
+    left: 72.54%;
+    top: 20.1%;
+    animation-duration: 7.3s;
+    animation-delay: -5s;
+  }
+  @media (max-width: 949px) {
+    .twinkles {
+      width: 100%;
+      height: 100%;
+    }
+    .twinkles span {
+      width: 9%;
+    }
+    .twinkles span:nth-child(1) {
+      left: 23.59%;
+      top: 5.21%;
+    }
+    .twinkles span:nth-child(2) {
+      left: 91.04%;
+      top: 48.75%;
+    }
+    .twinkles span:nth-child(3) {
+      left: 14.1%;
+      top: 89.9%;
+    }
+    .twinkles span:nth-child(4) {
+      left: 79.51%;
+      top: 17.19%;
+    }
+  }
+  @media (min-width: 510px) and (max-width: 949px) {
+    .twinkles {
+      width: calc(100cqh * 585 / 1266);
+    }
   }
 }
