@@ -209,6 +209,8 @@ describe('Blog reading and sharing', () => {
       cy.contains('main h1', copy.missing).should('be.visible');
       cy.contains('main p', copy.galaxies).should('be.visible');
       cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');
+      cy.get('img[fetchpriority="high"]').should('have.length', 1)
+        .and('have.attr', 'src', '/assets/images/404/Marvin.webp');
       cy.get('main img[alt=""]').should('be.visible').and(($img) => {
         const mobile = $img[0].ownerDocument.documentElement.clientWidth < 950;
         expect(($img[0] as HTMLImageElement).currentSrc).to.include(
