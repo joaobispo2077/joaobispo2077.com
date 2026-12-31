@@ -71,7 +71,7 @@ When a future fetch stack removes the old import, delete the override, local dep
 
 ## Validation and rollback
 
-Both runs used local content fixtures. The post-migration run followed a clean `npm ci` on the working tree. The stricter candidate adds lint, type checking and the tooling test suite as independent gates. This suite now includes three evidence tests, three release tests, two tooling tests and two tests for hosted UAT articles. The browser and coverage scope changed between runs.
+Both runs used local content fixtures. The post-migration run followed a clean `npm ci` on the working tree. The stricter candidate adds lint, type checking and the tooling test suite as independent gates. This suite now includes three evidence tests, three release tests, two tooling tests and two tests for hosted UAT articles and three for production article content. The browser and coverage scope changed between runs.
 
 | Local evidence | Before | After |
 | --- | --- | --- |
@@ -109,3 +109,5 @@ The [first hosted production run](https://github.com/joaobispo2077/joaobispo2077
 - [Next configuration](../next.config.js) bundles the sanitizer and keeps its parser in the server bundle. The exception only applies to `htmlparser2`. Sanitization still runs before highlighting. Revisit the Webpack hook when the sanitizer changes its module format or when switching bundlers. The [Next.js compatibility option](https://nextjs.org/docs/messages/import-esm-externals) worked locally but affected module resolution across the application and emitted a warning, so it remains disabled.
 - The candidate runs the built site with `--no-experimental-require-module` to reproduce that runtime constraint in CI. The English HTML fixture also starts with a translation notice. Three leading dashes followed by prose used to select a nonexistent gray-matter engine. YAML now requires opening and closing delimiter lines. The browser test verifies that the original emphasis survives rendering.
 - Run **Hosted website smoke** on `release` with target `uat` and the tagged commit before merging the production PR. The protected site has no sitemap, so the check reads article links in both blog indexes and verifies the response, language, heading, body and indexing policy. After deploying `main`, run it with target `production` and the merge SHA. It checks the published articles in the sitemap instead of sampling only the first in each language.
+
+The [first full sitemap check](https://github.com/joaobispo2077/joaobispo2077.com/actions/runs/52887833890) flagged three pages whose opening paragraph was empty. Both hosted environments now require a nonempty paragraph inside the article itself. A byline outside the article cannot satisfy the check. Titles, publication dates, authors and indexing rules are still verified separately.
