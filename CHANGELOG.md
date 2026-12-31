@@ -1,3 +1,13 @@
+# [1.24.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.2...v1.24.0) (2026-12-31)
+
+### Bug Fixes
+
+* feature Zeon Bell from Gash Bell on the localized 404 ([f54dbd2](https://github.com/joaobispo2077/joaobispo2077.com/commit/f54dbd2ec4e88f13cd6cdfa11cebadb168d5c8b4))
+
+### Features
+
+* restore the About portrait and add a Zeon-inspired 404 page ([421c0e5](https://github.com/joaobispo2077/joaobispo2077.com/commit/421c0e55a327bafbfcf6e3af6b107fe55f64d80c))
+
 ## [1.23.2](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.1...v1.23.2) (2026-12-31)
 
 ### Bug Fixes
