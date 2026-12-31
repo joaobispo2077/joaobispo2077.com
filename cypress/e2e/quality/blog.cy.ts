@@ -214,6 +214,15 @@ describe('Blog reading and sharing', () => {
       cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');
       cy.get('img[fetchpriority="high"]').should('have.length', 1)
         .and('have.attr', 'src', '/assets/images/404/Marvin.webp');
+      cy.get('img[src="/assets/images/404/Earth.webp"]').parent().should(($earth) => {
+        const earth = $earth[0];
+        const win = earth.ownerDocument.defaultView!;
+        const moon = win.getComputedStyle(earth, '::after');
+        expect(parseFloat(moon.width) / earth.getBoundingClientRect().width).to.be.closeTo(0.273, 0.01);
+        const sky = earth.parentElement!;
+        const motion = win.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+        expect(sky.getAnimations({ subtree: true })).to.have.length(motion.matches ? 4 : 0);
+      });
       cy.get('main img[alt=""]').should('be.visible').and(($img) => {
         const mobile = $img[0].ownerDocument.documentElement.clientWidth < 950;
         expect(($img[0] as HTMLImageElement).currentSrc).to.include(
