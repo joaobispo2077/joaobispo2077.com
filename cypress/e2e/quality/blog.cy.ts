@@ -204,6 +204,10 @@ describe('Blog reading and sharing', () => {
       cy.request({ url: path, failOnStatusCode: false }).its('status').should('eq', 404);
       visitQualityPage(path, { failOnStatusCode: false });
       cy.contains('main h1', copy.missing).should('be.visible');
+      cy.get('main img[alt=""]').should('be.visible').and(($img) => {
+        expect(($img[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0);
+      });
+      cy.get('main a').first().should('have.attr', 'href', route('/'));
       audit(state);
       cy.contains('main a', copy.recover).focus().should('have.focus');
       cy.press(keys.ENTER);

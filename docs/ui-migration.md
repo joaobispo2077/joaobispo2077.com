@@ -20,7 +20,13 @@ The lockfiles record a move from React and React DOM 18.2.0 to 19.3.1, Chakra UI
 Compare English and Portuguese against the baseline at mobile and desktop widths, using the same browser and content.
 
 - Reload around the 576 px navigation breakpoint. Watch for a layout jump during hydration, duplicate underlines, or focus loss after Escape.
-- Compare heading gradients and wrapping, tag spacing, the 120 px portrait width limit, Roadmap overflow and the [footer’s 44 px link targets](../src/components/Footer/index.tsx).
+- Compare heading gradients and wrapping, tag spacing, the square About portrait (400 px on desktop and fluid up to 400 px above the mobile biography), Roadmap overflow and the [footer’s 44 px link targets](../src/components/Footer/index.tsx).
 - On a short viewport, check that all share links remain reachable. Test clipboard success and denial, then confirm Escape restores focus to the share button.
 
 The [browser scenarios](../cypress/e2e/quality) cover navigation, content and sharing. Component snapshots alone cannot establish visual parity.
+
+## About portrait and missing pages
+
+Next Image now styles the image element directly. The shared 120 px cap that suits small avatars combined with flex stretching to crop the portrait. About overrides the cap locally and preserves the square aspect ratio. Verify the desktop and 390 px layouts in both languages.
+
+The localized 404 keeps the header and footer, returns an actual HTTP 404 and stays out of search results. Its decorative Zeon illustration has an empty alt attribute. Test both keyboard recovery links, including the current locale, on mobile and desktop.

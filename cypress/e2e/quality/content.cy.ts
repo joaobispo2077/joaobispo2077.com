@@ -97,6 +97,12 @@ describe('About, Roadmap and direct routes', () => {
 
     visitQualityPage(route('/about'));
     cy.contains('main h1', expected.aboutTitle ?? aboutTranslation.title).should('be.visible');
+    const portrait = 'main img[alt^="João Bispo"]';
+    cy.get(portrait).should('be.visible').and(($image) => {
+      const { width, height } = $image[0].getBoundingClientRect();
+      expect(width, 'desktop portrait width').to.equal(400);
+      expect(height, 'desktop portrait height').to.equal(width);
+    });
     cy.contains('main', expected.role).should('be.visible');
     cy.contains('main a', expected.company)
       .should(($link) => {
@@ -120,6 +126,15 @@ describe('About, Roadmap and direct routes', () => {
     } else {
       audit('about');
     }
+
+    cy.viewport(390, 844);
+    cy.get(portrait).should(($image) => {
+      const image = $image[0].getBoundingClientRect();
+      const intro = $image.prev()[0].getBoundingClientRect();
+      expect(image.width, 'mobile portrait width').to.equal(intro.width);
+      expect(image.height, 'mobile portrait height').to.equal(image.width);
+      expect(image.bottom, 'portrait above biography').to.be.lessThan(intro.top);
+    });
   });
 
   qualityCase('ROAD-01', 'Read localized roadmap columns and their cards', ({

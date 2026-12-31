@@ -55,7 +55,8 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Page not found',
-  description: 'This page may have moved or is no longer available.',
+  description: 'Even a Zaku’s mono-eye can’t find this page. Check the address or head back to base.',
+  home: 'Go home',
   blog: 'Back to the blog',
 };
 

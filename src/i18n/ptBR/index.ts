@@ -57,7 +57,8 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Página não encontrada',
-  description: 'Esta página pode ter mudado de endereço ou saído do ar.',
+  description: 'Nem o olho do Zaku encontrou esta página. Confira o endereço ou volte para a base.',
+  home: 'Ir para o início',
   blog: 'Voltar ao blog',
 };
 
