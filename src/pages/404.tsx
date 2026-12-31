@@ -33,7 +33,7 @@ export default function NotFoundPage() {
           fontWeight={900}
           letterSpacing="-0.055em"
           lineHeight="1"
-          backgroundImage="linear-gradient(115deg, #ffca88, #ff828b 58%, #f171bf)"
+          backgroundImage="linear-gradient(115deg, #e3ecff, #bca5ff 58%, #9674ff)"
           backgroundClip="text"
           color="transparent"
           css={{ '@media (forced-colors: active)': { color: 'CanvasText' } }}
@@ -70,9 +70,9 @@ export default function NotFoundPage() {
             px={4}
             borderRadius="md"
             fontWeight="bold"
-            bg="#ffac98"
-            color="#180d16"
-            _hover={{ bg: '#ffccae' }}
+            bg="#c7baff"
+            color="#140d24"
+            _hover={{ bg: '#e2dbff' }}
           >
             <NextLink href="/" locale={locale}>
               <FiArrowLeft aria-hidden />
@@ -93,9 +93,14 @@ export default function NotFoundPage() {
           </Link>
         </Flex>
       </Box>
-      <Box width={{ base: 'min(64vw, 30svh, 18rem)', md: '46%' }}>
+      <Box
+        css={{
+          maskImage: 'radial-gradient(ellipse 59% 66% at 41% 34%, black 68%, transparent 100%)',
+        }}
+        width={{ base: 'min(64vw, 30svh, 18rem)', md: '46%' }}
+      >
         <Image
-          src="/assets/images/zeon-404.png"
+          src="/assets/images/zeon-bell-404.png"
           alt=""
           width={1254}
           height={1254}

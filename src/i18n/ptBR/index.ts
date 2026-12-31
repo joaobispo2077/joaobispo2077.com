@@ -57,7 +57,7 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Página não encontrada',
-  description: 'Nem o olho do Zaku encontrou esta página. Confira o endereço ou volte para a base.',
+  description: 'Desta vez, o Zeon apagou mais do que memórias. Confira o endereço ou tente outra página.',
   home: 'Ir para o início',
   blog: 'Voltar ao blog',
 };

@@ -55,7 +55,7 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Page not found',
-  description: 'Even a Zaku’s mono-eye can’t find this page. Check the address or head back to base.',
+  description: 'Zeon erased more than memories this time. Check the address or try another page.',
   home: 'Go home',
   blog: 'Back to the blog',
 };
