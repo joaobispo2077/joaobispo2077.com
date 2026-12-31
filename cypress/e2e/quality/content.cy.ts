@@ -111,7 +111,19 @@ describe('About, Roadmap and direct routes', () => {
       })
       .focus()
       .should('have.focus');
-    cy.get('main a[href="https://www.ifsp.edu.br/"]').should('be.visible');
+    cy.get('main a[href="https://www.ifsp.edu.br/"]')
+      .should('be.visible')
+      .focus()
+      .should('have.focus')
+      .closest('li')
+      .should(($row) => {
+        const mark = $row.find('[aria-hidden="true"]')[0];
+        const win = mark.ownerDocument.defaultView!;
+        if (win.matchMedia('(forced-colors: none)').matches) {
+          expect(win.getComputedStyle(mark).backgroundImage).to.include('organization-ink.webp');
+          expect(win.getComputedStyle(mark, '::after').opacity).to.equal('1');
+        }
+      });
     cy.get('main a[href="https://www.cps.sp.gov.br/"]').should('be.visible');
 
     if (!expected.aboutTitle) {

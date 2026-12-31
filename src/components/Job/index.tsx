@@ -1,62 +1,30 @@
-import { FunctionComponent } from 'react';
+import { Experience, type ExperienceDates } from '@src/components/Experience';
 
-import { Flex, Link, Text, VStack } from '@chakra-ui/react';
-
-import { getExternalWebsite } from '@src/utils/getExternalWebsite';
-
-export type JobProps = {
+export type JobProps = ExperienceDates & {
   role: string;
   company: string;
-  startedAt: string;
-  endedAt: string;
-  location?: string | null;
-  website?: string | null;
   contract?: string | null;
-  time?: string;
+  location?: string | null;
 };
 
-export const Job: FunctionComponent<JobProps> = ({
+export function Job({
   role,
-  startedAt,
-  endedAt,
   company,
   location = 'Remote',
   website,
+  startedAt,
+  endedAt,
   time,
-}) => {
-  const jobWebsite = getExternalWebsite(website, company);
-
+}: JobProps) {
   return (
-    <VStack key={role} as="li" width="100%" alignItems="flex-start">
-      <Text as="p" fontSize="large" color="brand.primary" fontWeight="bold">
-        {role}
-      </Text>
-      <Flex fontSize="medium" color="brand.secondary">
-        <Link
-          fontSize="medium"
-          color="brand.primary"
-          href={jobWebsite}
-          target="_blank"
-          rel="noopener noreferrer"
-          textDecoration={'underline'}
-          textUnderlineOffset={2}
-          _hover={{
-            opacity: 0.8,
-            transition: 'opacity 0.2s ease-in-out',
-          }}
-        >
-          {company}
-        </Link>
-        <Text marginX="0.5rem">&bull;</Text>
-        <Text as="p">{location}</Text>
-      </Flex>
-      <Flex fontSize="medium" color="brand.secondary">
-        <Text as="p">{startedAt}</Text>
-        <Text marginX="0.5rem">&mdash;</Text>
-        <Text as="p">{endedAt}</Text>
-        <Text marginX="0.5rem">&bull;</Text>
-        <Text as="p">{time}</Text>
-      </Flex>
-    </VStack>
+    <Experience
+      title={role}
+      organization={company}
+      location={location}
+      website={website}
+      startedAt={startedAt}
+      endedAt={endedAt}
+      time={time}
+    />
   );
-};
+}
