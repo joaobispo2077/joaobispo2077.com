@@ -4,6 +4,7 @@ import { JSDOM } from 'jsdom';
 import {
   blocksIndexing,
   checkPage,
+  hasArticleText,
   readHtml,
   requestPage,
 } from './discovery-page.mjs';
@@ -193,7 +194,7 @@ async function verifyUat(baseUrl, checks, headers) {
             document.documentElement.lang.toLowerCase() ===
               routeLanguage(route)[0] &&
               document.querySelector('main h1')?.textContent.trim() &&
-              document.querySelector('main article')?.textContent.trim(),
+              hasArticleText(document),
             'Expected a localized article title and body in the initial HTML',
           );
         }

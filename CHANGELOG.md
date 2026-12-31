@@ -1,3 +1,9 @@
+## [1.23.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.0...v1.23.1) (2026-12-31)
+
+### Bug Fixes
+
+* restore serverless article rendering in both languages ([ce99efd](https://github.com/joaobispo2077/joaobispo2077.com/commit/ce99efd6ddd3105b0b7e0c238ac6bf3eee40d334))
+
 # [1.23.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.22.1...v1.23.0) (2026-12-30)
 
 ### Bug Fixes

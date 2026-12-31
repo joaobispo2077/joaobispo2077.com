@@ -19,6 +19,14 @@ export function readHtml(body) {
   return new JSDOM(body, { virtualConsole: new VirtualConsole() });
 }
 
+// Legacy articles can open with an empty paragraph or an image. Text in
+// navigation or page metadata must not count as the article body.
+export function hasArticleText(document) {
+  return Array.from(document.querySelectorAll('main article p')).some(
+    (paragraph) => paragraph.textContent.trim().length > 0,
+  );
+}
+
 export function checkPage({
   response,
   body,
@@ -142,7 +150,7 @@ export function checkPage({
           Number.isFinite(Date.parse(schema.datePublished)) &&
           tag('property', 'article:published_time') === schema.datePublished &&
           schema.headline === headline?.textContent?.trim() &&
-          main?.querySelector('p')?.textContent?.trim(),
+          hasArticleText(document),
         'Expected article text, title, author and publication date in the initial HTML',
       );
       if (guide) {
