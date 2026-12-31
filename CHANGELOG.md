@@ -1,3 +1,9 @@
+# [1.26.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.2...v1.26.0) (2026-12-31)
+
+### Features
+
+* add a CSS moon and gentle star twinkles to the 404 sky ([b42fef2](https://github.com/joaobispo2077/joaobispo2077.com/commit/b42fef2f7612bf8211a216abecc7a145d9338be9))
+
 ## [1.25.2](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.1...v1.25.2) (2026-12-31)
 
 ### Bug Fixes
