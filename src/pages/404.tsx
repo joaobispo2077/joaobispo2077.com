@@ -46,6 +46,12 @@ export default function NotFoundPage() {
         <meta name="robots" content="noindex" />
       </Head>
       <div aria-hidden="true" className={styles.sky}>
+        <div className={styles.twinkles}>
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
         {planets.map((name) => (
           <Illustration key={name} name={name} />
         ))}
