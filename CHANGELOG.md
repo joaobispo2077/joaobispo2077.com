@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.26.0...v1.27.0) (2026-12-31)
+
+### Features
+
+* add monochrome organization marks and brand highlights to About ([4d67f95](https://github.com/joaobispo2077/joaobispo2077.com/commit/4d67f9581c9037113ff9edad684a432925e0502f))
+* reveal organization colors on hover, touch and keyboard focus ([84cfb19](https://github.com/joaobispo2077/joaobispo2077.com/commit/84cfb198bcfb13c208d7623adfc8031052105c0a))
+
 # [1.26.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.2...v1.26.0) (2026-12-31)
 
 ### Features

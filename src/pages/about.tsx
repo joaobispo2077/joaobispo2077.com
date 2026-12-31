@@ -90,7 +90,7 @@ const AboutPage: NextPage<GetPageWithJobsQuery> = ({ jobs, page }) => {
       <Flex width="100%" minHeight="4rem" justifyContent="flex-start">
         <Heading
           as="h1"
-          fontSize="5xl"
+          fontSize={locale === 'pt-br' ? 'clamp(1.75rem, 10vw, 3rem)' : '5xl'}
           fontWeight="bold"
           lineHeight={{ base: '1.33', md: '1.2' }}
           color="brand.primary"
