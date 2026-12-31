@@ -57,7 +57,8 @@ export const navbarTranslation = {
 
 export const notFoundTranslation = {
   title: 'Página não encontrada',
-  description: 'Esta página pode ter mudado de endereço ou saído do ar.',
+  description: 'Desta vez, o Zeon apagou mais do que memórias. Confira o endereço ou tente outra página.',
+  home: 'Ir para o início',
   blog: 'Voltar ao blog',
 };
 
