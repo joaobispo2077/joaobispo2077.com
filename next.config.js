@@ -13,8 +13,21 @@ module.exports = {
   reactStrictMode: true,
   // Keep the Pages Router build within a small memory budget on high-core hosts.
   experimental: { cpus: 2 },
-  // Next's Jest transformer needs to compile the ESM-only Markdown and HTML parsers.
+  webpack(config, { isServer }) {
+    if (isServer) {
+      // The sanitizer is CommonJS but htmlparser2 is ESM-only. Keep this
+      // import in Webpack so serverless functions never call require(ESM).
+      config.externals = config.externals.map((external) => {
+        if (typeof external !== 'function') return external;
+        return (data, callback) =>
+          data.request === 'htmlparser2' ? callback() : external(data, callback);
+      });
+    }
+    return config;
+  },
+  // Next's Jest transformer also uses this list.
   transpilePackages: [
+    'sanitize-html',
     'parse5',
     'entities',
     'marked',
