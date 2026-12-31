@@ -120,7 +120,7 @@ describe('About, Roadmap and direct routes', () => {
         const mark = $row.find('[aria-hidden="true"]')[0];
         const win = mark.ownerDocument.defaultView!;
         if (win.matchMedia('(forced-colors: none)').matches) {
-          expect(win.getComputedStyle(mark).backgroundImage).to.include('organization-ink.webp');
+          expect(win.getComputedStyle(mark).backgroundImage).to.include('/organizations/ifsp.webp');
           expect(win.getComputedStyle(mark, '::after').opacity).to.equal('1');
         }
       });
@@ -140,6 +140,17 @@ describe('About, Roadmap and direct routes', () => {
     }
 
     cy.viewport(390, 844);
+    cy.get('main h1').should(($heading) => {
+      const heading = $heading[0];
+      const text = heading.firstChild!;
+      const range = heading.ownerDocument.createRange();
+      for (const match of text.textContent!.matchAll(/\S+/g)) {
+        range.setStart(text, match.index);
+        range.setEnd(text, match.index + match[0].length);
+        expect(range.getClientRects().length, match[0]).to.equal(1);
+      }
+      expect(heading.scrollWidth).to.be.at.most(heading.clientWidth);
+    });
     cy.get(portrait).should(($image) => {
       const image = $image[0].getBoundingClientRect();
       const intro = $image.prev()[0].getBoundingClientRect();

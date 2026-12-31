@@ -1,3 +1,9 @@
+## [1.27.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.27.0...v1.27.1) (2026-12-31)
+
+### Bug Fixes
+
+* split About logos into six WebPs and keep Portuguese heading words intact ([3b0e971](https://github.com/joaobispo2077/joaobispo2077.com/commit/3b0e97181288f60e267338de7c6da4b388f0f168))
+
 # [1.27.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.26.0...v1.27.0) (2026-12-31)
 
 ### Features
