@@ -104,12 +104,14 @@ const AboutPage: NextPage<GetPageWithJobsQuery> = ({ jobs, page }) => {
       <Flex as="section" flexDirection="column" marginTop="1.5rem">
         <Flex
           as="section"
-          justifyContent={['center', 'flex-start']}
-          flexWrap={['wrap-reverse', 'wrap-reverse', 'wrap-reverse']}
-          gap={['1rem', '1rem', '2rem', '2rem']}
+          flexDirection={{ base: 'column-reverse', md: 'row' }}
+          alignItems={{ base: 'center', md: 'flex-start' }}
+          gap={{ base: '1rem', md: '2rem' }}
         >
           <Box
-            flex={1}
+            width="100%"
+            minWidth={0}
+            flex={{ md: 1 }}
             color="brand.secondary"
             fontSize="medium"
             dangerouslySetInnerHTML={{
@@ -127,8 +129,8 @@ const AboutPage: NextPage<GetPageWithJobsQuery> = ({ jobs, page }) => {
             height={400}
             style={{ objectFit: 'cover' }}
             borderRadius={8}
+            maxWidth="100%"
             flexShrink={0}
-            flex={1}
           />
         </Flex>
         <Text
