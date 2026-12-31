@@ -9,7 +9,8 @@ const labels = {
     copy: 'Copy',
     copied: 'Copied',
     denial: 'Could not copy the link. Select the link to copy it manually.',
-    missing: 'Page not found',
+    missing: 'Don’t panic.',
+    galaxies: 'Page not found. I checked 42 galaxies.',
     recover: 'Back to the blog',
   },
   'pt-br': {
@@ -19,7 +20,8 @@ const labels = {
     copy: 'Copiar',
     copied: 'Copiado',
     denial: 'Não foi possível copiar o link. Selecione o link para copiá-lo manualmente.',
-    missing: 'Página não encontrada',
+    missing: 'Não entre em pânico.',
+    galaxies: 'Página não encontrada. Procurei em 42 galáxias.',
     recover: 'Voltar ao blog',
   },
 };
@@ -203,8 +205,15 @@ describe('Blog reading and sharing', () => {
       const path = route(article(slug));
       cy.request({ url: path, failOnStatusCode: false }).its('status').should('eq', 404);
       visitQualityPage(path, { failOnStatusCode: false });
+      cy.title().should('match', /^404 . .+ \| João Bispo$/);
       cy.contains('main h1', copy.missing).should('be.visible');
+      cy.contains('main p', copy.galaxies).should('be.visible');
+      cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');
       cy.get('main img[alt=""]').should('be.visible').and(($img) => {
+        const mobile = $img[0].ownerDocument.documentElement.clientWidth < 950;
+        expect(($img[0] as HTMLImageElement).currentSrc).to.include(
+          mobile ? '/404/Marvin-mobile.webp' : '/404/Marvin.webp',
+        );
         expect(($img[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0);
       });
       cy.get('main a').first().should('have.attr', 'href', route('/'));
