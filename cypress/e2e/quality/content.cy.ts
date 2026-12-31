@@ -121,7 +121,9 @@ describe('About, Roadmap and direct routes', () => {
         const win = mark.ownerDocument.defaultView!;
         if (win.matchMedia('(forced-colors: none)').matches) {
           expect(win.getComputedStyle(mark).backgroundImage).to.include('/organizations/ifsp.webp');
-          expect(win.getComputedStyle(mark, '::after').opacity).to.equal('1');
+          const tint = win.getComputedStyle(mark, '::after');
+          expect(tint.opacity).to.equal('1');
+          expect(tint.clipPath, 'keep the tint inside the logo edges').to.equal('inset(2px)');
         }
       });
     cy.get('main a[href="https://www.cps.sp.gov.br/"]').should('be.visible');
