@@ -6,6 +6,14 @@ export const readerStyles = css`
   .article-prose {
     display: contents;
   }
+  .article-prose a[href]:not([href^='#']) {
+    color: ${brand.cyan};
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .article-prose a[href]:not([href^='#']):is(:hover, :focus-visible) {
+    text-decoration-thickness: 2px;
+  }
   h2[id] {
     scroll-margin-top: 1.25rem;
   }

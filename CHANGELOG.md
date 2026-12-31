@@ -1,3 +1,9 @@
+## [1.25.2](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.1...v1.25.2) (2026-12-31)
+
+### Bug Fixes
+
+* make inline article links visible before hover ([f7cda4e](https://github.com/joaobispo2077/joaobispo2077.com/commit/f7cda4ec31885b3aed9d274038085aaad56dd9c8))
+
 ## [1.25.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.0...v1.25.1) (2026-12-31)
 
 ### Performance Improvements
