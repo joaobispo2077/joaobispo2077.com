@@ -162,7 +162,43 @@ async function verifyUat(baseUrl, checks, headers) {
       }
       const dom = readHtml(body);
       try {
-        const meta = dom.window.document
+        const { document } = dom.window;
+        if (route.endsWith('/blog/posts')) {
+          // Only queue direct, root-relative PostCard links for this locale.
+          // Never forward the UAT headers to an origin supplied by the page.
+          const prefix = route + '/';
+          const posts = new Set();
+          for (const link of document.querySelectorAll('main a[href]')) {
+            const href = link.getAttribute('href');
+            if (
+              href.startsWith(prefix) &&
+              /^(?:[a-z0-9_-]|%20)+$/i.test(href.slice(prefix.length))
+            ) {
+              posts.add(href);
+            }
+          }
+          append(
+            checks,
+            'uat-article-links',
+            route,
+            posts.size,
+            'Expected at least one local article link in the blog index',
+          );
+          routes.push(...posts);
+        } else if (route.includes('/blog/posts/')) {
+          append(
+            checks,
+            'uat-article-content',
+            route,
+            document.documentElement.lang.toLowerCase() ===
+              routeLanguage(route)[0] &&
+              document.querySelector('main h1')?.textContent.trim() &&
+              document.querySelector('main article')?.textContent.trim(),
+            'Expected a localized article title and body in the initial HTML',
+          );
+        }
+
+        const meta = document
           .querySelector('head meta[name="robots" i]')
           ?.getAttribute('content');
         append(
@@ -206,12 +242,16 @@ async function verifyProduction(baseUrl, checks, headers, isFixture) {
     const publishedArticles = Array.from(inventory)
       .filter(isIndexableEntry)
       .map((url) => new URL(url).pathname)
-      .filter((path) => /\/blog\/posts\/[^/]+$/.test(path));
+      .filter((path) => /^\/(?:pt-br\/)?blog\/posts\/[^/]+$/.test(path));
+    routes.push(...publishedArticles);
     for (const locale of site.locales) {
-      const sample = publishedArticles.find(
-        (path) => routeLanguage(path)[0] === locale,
+      append(
+        checks,
+        'published-articles',
+        localizedPath('/blog/posts', locale),
+        publishedArticles.some((path) => routeLanguage(path)[0] === locale),
+        'Expected at least one published article for this locale in the sitemap',
       );
-      if (sample) routes.push(sample);
     }
   }
 

@@ -66,7 +66,10 @@ function postFor(slug, locale) {
     content: {
       html: isGuide
         ? markdownArticle(locale, copy)
-        : '<p>' +
+        : (isLegacy && locale === 'en-us'
+            ? '<p>--- <em>Translation in progress</em></p>'
+            : '') +
+          '<p>' +
           (isLegacy
             ? copy.legacyText
             : 'This article is published only in English.') +

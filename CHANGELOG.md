@@ -1,3 +1,14 @@
+# [1.23.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.22.1...v1.23.0) (2026-12-30)
+
+### Bug Fixes
+
+* keep keyboard focus on cancel and support the GitHub GraphQL schema ([b675f4d](https://github.com/joaobispo2077/joaobispo2077.com/commit/b675f4d28874f9731bcf2e0e39dbdeb4bb558e72))
+* use the serving production origin for discovery and hosted checks ([d9146b4](https://github.com/joaobispo2077/joaobispo2077.com/commit/d9146b416e95ea08c9a4f295e32c69411c4f1991))
+
+### Features
+
+* improve article reading and modernize the portfolio toolchain ([845c619](https://github.com/joaobispo2077/joaobispo2077.com/commit/845c61944439e7e31e42a95d83c37e9935501855))
+
 ## [1.22.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.22.0...v1.22.1) (2026-04-17)
 
 

@@ -263,7 +263,9 @@ try {
         const port = await unusedPort();
         const baseUrl = 'http://127.0.0.1:' + port;
         const ready = await gate('startup', async () => {
+          // Exercise server pages on a runtime without synchronous require(ESM).
           app = spawn(process.execPath, [
+            '--no-experimental-require-module',
             require.resolve('next/dist/bin/next'), 'start', '--hostname', '127.0.0.1', '--port', String(port),
           ], { env: appEnv, stdio: 'inherit' });
           appClosed = once(app, 'close');

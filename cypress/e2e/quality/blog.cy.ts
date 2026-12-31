@@ -114,6 +114,9 @@ describe('Blog reading and sharing', () => {
     visitQualityPage(route(article(fixture.slugs.legacy)));
     cy.contains('main h1', expected.legacyTitle).should('be.visible');
     cy.contains('main', expected.legacyText).should('be.visible');
+    if (locale === 'en-us') {
+      cy.contains('main article em', 'Translation in progress').should('be.visible');
+    }
     audit('blog-article-html');
   });
 

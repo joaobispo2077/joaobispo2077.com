@@ -71,7 +71,7 @@ When a future fetch stack removes the old import, delete the override, local dep
 
 ## Validation and rollback
 
-Both runs used local content fixtures. The post-migration run followed a clean `npm ci` on the working tree. The stricter candidate adds lint, type checking and the tooling test suite as independent gates. This suite now includes three evidence tests, three release tests and two tooling tests. The browser and coverage scope changed between runs.
+Both runs used local content fixtures. The post-migration run followed a clean `npm ci` on the working tree. The stricter candidate adds lint, type checking and the tooling test suite as independent gates. This suite now includes three evidence tests, three release tests, two tooling tests and two tests for hosted UAT articles. The browser and coverage scope changed between runs.
 
 | Local evidence | Before | After |
 | --- | --- | --- |
@@ -101,3 +101,11 @@ To roll back a deployment, redeploy the previously verified revision. For local 
 The apex domain returns HTTP 308 to [www.joaobispo2077.com](https://www.joaobispo2077.com/). Use the final origin in [site-discovery.json](../site-discovery.json) and [robots.txt](../public/robots.txt) so the sitemap, canonical URLs and language alternates point directly at the pages. The hosted checks intentionally inspect the first response. A redirect cannot prove which commit is serving the page.
 
 After Vercel reports success, run **Hosted website smoke** on the deployed branch with the target environment and its full commit SHA. The check compares the deployment header, validates discovery rules and passes the same origin to Cypress. UAT uses the protected www.joaobispo.dev domain and must remain excluded from indexing.
+
+### Article rendering after v1.23.0
+
+The [first hosted production run](https://github.com/joaobispo2077/joaobispo2077.com/actions/runs/52687057028) found HTTP 500 on the two article samples. The initial build never renders the dynamic article route because it uses blocking fallback with no prebuilt paths. The Vercel function raised `ERR_REQUIRE_ESM` when `sanitize-html` 2.19.0 loaded `htmlparser2` 12.0.0 via CommonJS. The local Node runtime could load that combination.
+
+- [Next configuration](../next.config.js) bundles the sanitizer and keeps its parser in the server bundle. The exception only applies to `htmlparser2`. Sanitization still runs before highlighting. Revisit the Webpack hook when the sanitizer changes its module format or when switching bundlers. The [Next.js compatibility option](https://nextjs.org/docs/messages/import-esm-externals) worked locally but affected module resolution across the application and emitted a warning, so it remains disabled.
+- The candidate runs the built site with `--no-experimental-require-module` to reproduce that runtime constraint in CI. The English HTML fixture also starts with a translation notice. Three leading dashes followed by prose used to select a nonexistent gray-matter engine. YAML now requires opening and closing delimiter lines. The browser test verifies that the original emphasis survives rendering.
+- Run **Hosted website smoke** on `release` with target `uat` and the tagged commit before merging the production PR. The protected site has no sitemap, so the check reads article links in both blog indexes and verifies the response, language, heading, body and indexing policy. After deploying `main`, run it with target `production` and the merge SHA. It checks the published articles in the sitemap instead of sampling only the first in each language.

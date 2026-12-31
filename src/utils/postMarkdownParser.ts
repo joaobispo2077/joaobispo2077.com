@@ -53,8 +53,11 @@ function normalizeMeta(data: Record<string, unknown>): PostMarkdownV2Meta {
 }
 
 export function hasFrontmatterBlock(raw: string): boolean {
-  const trimmed = raw.trimStart();
-  return trimmed.startsWith('---');
+  // A CMS notice like "--- Translation in progress" is ordinary content.
+  // Require both delimiters on their own lines before invoking gray-matter.
+  return /^---[ \t]*\r?\n(?:[^\n]*\n)*?---[ \t]*(?:\r?\n|$)/.test(
+    raw.trimStart(),
+  );
 }
 
 function decodeBasicHtmlEntities(content: string): string {
@@ -155,7 +158,9 @@ function wrapTablesForResponsiveScroll(html: string): string {
 
 export function parsePostMarkdown(raw: string): PostMarkdownV2 {
   const yamlPresent = hasFrontmatterBlock(raw);
-  const { data, content } = matter(raw);
+  const { data, content } = yamlPresent
+    ? matter(raw.trimStart())
+    : { data: {}, content: raw };
   const meta = normalizeMeta(data as Record<string, unknown>);
 
   marked.setOptions({ gfm: true });
