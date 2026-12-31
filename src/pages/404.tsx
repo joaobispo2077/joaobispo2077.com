@@ -27,7 +27,11 @@ function Illustration({ name }: { name: (typeof planets)[number] | 'Marvin' }) {
         srcSet={`${src}-mobile.webp`}
         type="image/webp"
       />
-      <img src={`${src}.webp`} alt="" />
+      <img
+        src={`${src}.webp`}
+        alt=""
+        fetchPriority={name === 'Marvin' ? 'high' : undefined}
+      />
     </picture>
   );
 }

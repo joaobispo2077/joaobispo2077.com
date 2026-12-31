@@ -1,3 +1,9 @@
+## [1.25.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.25.0...v1.25.1) (2026-12-31)
+
+### Performance Improvements
+
+* prioritize Marvin on the localized 404 page ([a35f88e](https://github.com/joaobispo2077/joaobispo2077.com/commit/a35f88ec082c78b285dc63ee8eeb9beda81a1c2d))
+
 # [1.25.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.24.0...v1.25.0) (2026-12-31)
 
 ### Bug Fixes
