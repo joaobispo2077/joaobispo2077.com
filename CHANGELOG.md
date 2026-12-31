@@ -1,3 +1,13 @@
+# [1.25.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.24.0...v1.25.0) (2026-12-31)
+
+### Bug Fixes
+
+* render the localized 404 document title as a single string ([e069237](https://github.com/joaobispo2077/joaobispo2077.com/commit/e06923709c56d4e659b1a8d8e1c98f1d566cae34))
+
+### Features
+
+* bring the approved Marvin space scene to the localized 404 ([0e633b2](https://github.com/joaobispo2077/joaobispo2077.com/commit/0e633b2c6308f2f2c44432f517488881d6be4c1e))
+
 # [1.24.0](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.2...v1.24.0) (2026-12-31)
 
 ### Bug Fixes
