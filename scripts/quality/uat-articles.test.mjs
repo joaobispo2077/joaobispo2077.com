@@ -4,7 +4,8 @@ import { runDiscoveryChecks } from './discovery.mjs';
 
 const baseUrl = 'https://uat.example';
 const headers = { 'x-vercel-protection-bypass': 'test-only' };
-const article = '<main><h1>Title</h1><article>Body</article></main>';
+const article =
+  '<main><h1>Title</h1><article><p></p><p>Body</p></article></main>';
 
 async function run(t, pages) {
   const visits = [];
@@ -59,6 +60,8 @@ test('UAT fails on HTTP 500, missing article HTML, indexable articles or an empt
       <a href="/blog/posts/empty">Empty</a>
       <a href="/blog/posts/indexable">Indexable</a></main>`,
     '/blog/posts/broken': new Response(null, { status: 500 }),
+    '/blog/posts/empty':
+      '<main><h1>Title</h1><p>Byline</p><article><p>&nbsp;</p></article></main>',
     '/blog/posts/indexable': new Response(
       '<html lang="en-US">' + article + '</html>',
     ),

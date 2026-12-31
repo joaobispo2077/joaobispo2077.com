@@ -1,3 +1,9 @@
+## [1.23.2](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.1...v1.23.2) (2026-12-31)
+
+### Bug Fixes
+
+* **quality:** check body paragraphs inside the article across hosted environments ([c94a6ee](https://github.com/joaobispo2077/joaobispo2077.com/commit/c94a6ee8c954652e9cf0d3929c332860df9b5e1b))
+
 ## [1.23.1](https://github.com/joaobispo2077/joaobispo2077.com/compare/v1.23.0...v1.23.1) (2026-12-31)
 
 ### Bug Fixes
